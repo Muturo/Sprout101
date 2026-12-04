@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sprout – 30-minute skills</title>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#F3F2EE" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#14181A" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><script>window.SPROUT_CFG={supabaseUrl:"",anonKey:""}</script>
+<style>
+:root{--bg:#FCFBF8;--card:#F8F5EF;--pri:#174C3C;--acc:#E9B85B;--sage:#A8BBA5;--tx:#252B29;--mut:#5d6762;--bd:#e4dfd3;--on:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121B18;--card:#1D2924;--pri:#91B99D;--tx:#F4F2EA;--mut:#aab5ae;--bd:#2c3b34;--on:#121B18;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121B18;--card:#1D2924;--pri:#91B99D;--tx:#F4F2EA;--mut:#aab5ae;--bd:#2c3b34;--on:#121B18;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Inter,Manrope,system-ui,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:12px;padding:10px 16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--pri);text-decoration:none}
+nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+nav a,button{font:inherit;cursor:pointer}
+nav a{padding:6px 12px;border-radius:99px;color:var(--tx);text-decoration:none}
+nav a.on{background:var(--card);font-weight:600}
+.btn{background:var(--pri);color:var(--on);border:0;border-radius:12px;padding:10px 18px;font-weight:600;min-height:44px}
+.btn.alt{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.btn:disabled{opacity:.5;cursor:default}
+.ic{background:var(--card);border:1px solid var(--bd);border-radius:99px;min-width:44px;min-height:44px;color:var(--tx)}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 90px}
+.hero{padding:36px 0 24px}.hero h1{font-size:clamp(32px,7vw,56px);line-height:1.08;margin:0 0 14px;letter-spacing:-.02em}
+.hero p{max-width:560px;color:var(--mut);font-size:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.card h3{margin:0 0 6px;font-size:16px}.small{font-size:13px;color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;-webkit-overflow-scrolling:touch}
+.chip{flex:none;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:6px 14px}
+.chip.on{background:var(--pri);color:var(--on);border-color:var(--pri)}
+input[type=search],input[type=text],input[type=url]{width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--acc);color:#252B29;font-weight:600}
+.bar{height:10px;background:var(--bd);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri);transition:width .4s}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:12px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx)}
+.opt.ok{border-color:#2e8b57;background:rgba(46,139,87,.15)}.opt.no{border-color:#c0392b;background:rgba(192,57,43,.14)}
+.cells{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;max-width:360px;margin:12px 0}
+.cells span{border:1px solid var(--bd);background:var(--bg);text-align:center;padding:6px 0;border-radius:6px;font-size:14px}
+.cells span.hl{animation:p 1.6s infinite alternate;background:var(--acc);color:#252B29}
+@keyframes p{to{background:var(--sage)}}
+@media(prefers-reduced-motion:reduce){.cells span.hl{animation:none}.bar i{transition:none}}
+#fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:6;border-radius:99px;padding:14px 20px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#panel{position:fixed;right:12px;left:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));max-width:420px;margin-left:auto;z-index:6;display:none;flex-direction:column;max-height:70vh}
+#panel.open{display:flex}#msgs{overflow-y:auto;flex:1;min-height:120px;margin:8px 0}
+.m{padding:8px 12px;border-radius:12px;margin:6px 0;max-width:90%;white-space:pre-wrap}.m.u{background:var(--pri);color:var(--on);margin-left:auto}.m.a{background:var(--bg);border:1px solid var(--bd)}
+#off{display:none;background:var(--acc);color:#252B29;text-align:center;padding:6px;font-size:14px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:90px;background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;z-index:30;max-width:90vw}
+.view{display:none}.view.on{display:block}
+.pill{font-size:13px;padding:4px 10px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+ul.rub{padding-left:20px;margin:6px 0}textarea{width:100%;min-height:110px;font:inherit;padding:10px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx)}
+.vid{background:#0e1613;color:#F4F2EA;border-radius:16px;overflow:hidden}
+.vscene{min-height:210px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:8px}
+.ve{font-size:56px;animation:bob 1.4s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-8px) scale(1.06)}}
+.vt{font-weight:800;font-size:20px}.vc{max-width:520px;color:#cfd8d2}
+.vq{padding:14px;background:#1D2924}.vq .opt{color:#F4F2EA;background:#121B18;border-color:#2c3b34}
+.vbar{position:relative;height:14px;background:#2c3b34;cursor:pointer}.vbar i{display:block;height:100%;background:#E9B85B}.vbar b{position:absolute;top:0;width:2px;height:100%;background:#0e1613}
+.vctl{display:flex;gap:8px;flex-wrap:wrap;padding:10px}.vctl .pill{min-height:40px}
+dialog{border:1px solid var(--bd);border-radius:16px;background:var(--bg);color:var(--tx);max-width:420px;width:calc(100% - 24px);padding:20px}dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog label{display:block;margin:10px 0 4px;font-size:14px}dialog select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+#lang{max-width:130px;padding:8px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+[dir=rtl] .m.u{margin-left:0;margin-right:auto}[dir=rtl] nav{margin-left:0;margin-right:auto}
+@media(prefers-reduced-motion:reduce){.ve{animation:none}}
+#ob{display:none;position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding-top:env(safe-area-inset-top,0px)}
+.obw{max-width:480px;margin:0 auto;padding:16px 20px 120px;min-height:100%;display:flex;flex-direction:column}.obw.wide{max-width:1000px}
+.obh{display:flex;align-items:center;gap:12px;margin-bottom:18px}.seg{display:flex;gap:6px;flex:1}.seg i{flex:1;height:4px;border-radius:9px;background:var(--bd)}.seg i.on{background:var(--tx)}
+.obw h2{font-size:28px;line-height:1.15;margin:8px 0 14px;letter-spacing:-.02em}
+.opts{display:grid;gap:8px;margin:10px 0}
+.opt.sel{border-color:var(--pri);background:var(--card);box-shadow:inset 0 0 0 1.5px var(--pri);font-weight:700}
+.obn{position:fixed;left:0;right:0;bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0 auto;width:min(440px,calc(100% - 40px));border-radius:99px;min-height:54px}
+.hero2{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;flex:1}
+.hero2 h1{font-size:clamp(40px,8vw,64px);line-height:1.02;margin:0 0 14px;letter-spacing:-.03em}
+.art{position:relative;height:340px;display:grid;place-items:center}.art span{position:absolute;font-size:38px;animation:bob 2.4s ease-in-out infinite alternate}
+.lnk{background:none;border:0;color:var(--tx);font-weight:700;padding:0;text-decoration:underline}
+.fld{display:block;width:100%;font:inherit;padding:13px 16px;border-radius:14px;border:0;background:var(--card);color:var(--tx);margin:8px 0}
+.tabs{display:flex;background:var(--card);border-radius:99px;padding:4px;margin:12px 0}.tabs button{flex:1;border:0;background:none;border-radius:99px;padding:10px;color:var(--tx);font-weight:600}.tabs button.on{background:var(--pri);color:var(--on)}
+.av{width:56px;height:56px;border-radius:50%;background:var(--pri);color:var(--on);display:inline-grid;place-items:center;font-weight:800;font-size:22px;overflow:hidden;flex:none}.av img{width:100%;height:100%;object-fit:cover}
+#acct .av{width:26px;height:26px;font-size:13px;vertical-align:middle;margin-right:6px}
+.lvl{border:1.5px solid var(--bd);border-radius:16px;text-align:center;padding:10px;margin:26px auto 8px;max-width:420px}.lvl small{display:block;letter-spacing:.1em;font-size:11px;color:var(--mut)}
+.node{display:flex;align-items:center;gap:12px;background:none;border:0;color:var(--tx);text-align:left;padding-top:10px;padding-bottom:10px;width:100%;font-weight:600;font-size:16px}
+.node i{flex:none;width:52px;height:52px;border-radius:50%;background:var(--card);border:2px solid var(--bd);display:grid;place-items:center;font-size:22px;font-style:normal}
+.node.next i{border-color:var(--pri);box-shadow:0 0 0 4px rgba(145,185,157,.35)}.node.done i{background:var(--pri);color:var(--on);border-color:var(--pri)}
+.chk{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--bd)}.chk:first-child{border-top:0}.chk input{width:20px;height:20px}
+@media(max-width:600px){.hero2{grid-template-columns:1fr}.art{height:230px}nav{width:100%;overflow-x:auto;flex-wrap:nowrap;margin-left:0}nav a{flex:none}.btn{width:100%}.row .btn{width:auto;flex:1}}
+.vscene{min-height:300px}.vil{width:100%;display:flex;justify-content:center;margin:6px 0}
+.rv{opacity:.15;transition:opacity .5s}.rv.on{opacity:1}.af{opacity:0;animation:fi .6s forwards}@keyframes fi{to{opacity:1}}
+.herow{display:flex;gap:24px;align-items:center;flex-wrap:wrap}.herow>div:first-child{flex:1 1 300px}
+.topic{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--bd)}
+@media(prefers-reduced-motion:reduce){.af{animation:none;opacity:1}.rv{transition:none}}
+.vil svg{animation:kb 22s ease-in-out infinite alternate}@keyframes kb{to{transform:scale(1.05)}}.vt{animation:fi .8s}.notes h4{margin:14px 0 4px}.notes ol,.notes ul{padding-left:20px}
+@media(prefers-reduced-motion:reduce){.vil svg,.vt{animation:none}}
+.vscene{position:relative;overflow:hidden;transition:background 1s}.vscene>*:not(.pt){position:relative;z-index:1}
+.pt{position:absolute;bottom:-30px;font-size:22px;opacity:.2;animation:rise linear infinite;pointer-events:none}
+@keyframes rise{to{transform:translateY(-380px) rotate(40deg);opacity:0}}
+.vil g.af{cursor:pointer;transform-box:fill-box;transform-origin:center}
+.vil g.af.pop{animation:fi 0s forwards,pop .5s}@keyframes pop{40%{transform:scale(1.14)}}
+@media(prefers-reduced-motion:reduce){.pt{display:none}.vil g.af.pop{animation:none}}
+
+:root{--bg:#F3F2EE;--card:#FAF9F6;--pri:#263238;--acc:#B8862B;--sage:#9AA59C;--tx:#1E2326;--mut:#566066;--bd:#CFCBC0;--on:#FAF9F6}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14181A;--card:#1C2124;--pri:#B9C4C9;--tx:#E8E6DF;--mut:#9AA3A8;--bd:#2E363A;--on:#14181A}}
+:root[data-theme="dark"]{--bg:#14181A;--card:#1C2124;--pri:#B9C4C9;--tx:#E8E6DF;--mut:#9AA3A8;--bd:#2E363A;--on:#14181A}
+body{font:15px/1.5 "IBM Plex Sans","Helvetica Neue",Arial,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.card,.btn,.chip,.pill,.opt,.fld,textarea,input[type=search],input[type=text],input[type=url],dialog,.lvl,.tag,.ic,.bar,.bar i,.cells span,.vid,.m,.node i,.tabs,.tabs button,#lang,.obn,#fab,dialog select{border-radius:3px!important}
+.card{box-shadow:none}#fab{box-shadow:none}
+h1,.hero h1,.hero2 h1,.obw h2{letter-spacing:0}.hero h1{font-size:clamp(28px,5vw,40px)}.hero2 h1{font-size:clamp(28px,5vw,44px)}
+.ve,.art span,.vil svg{animation:none}.pt{display:none}.vscene{background:#161E1B!important}
+.tag{background:transparent;border:1px solid var(--acc);color:var(--tx)}
+details.how{margin-top:10px;border-top:1px solid var(--bd);padding-top:6px}details.how summary{font-size:13px;color:var(--mut);cursor:pointer}
+details.how table{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}details.how td,details.how th{border-bottom:1px solid var(--bd);padding:3px 6px;text-align:left;vertical-align:top}
+kbd{font:12px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--bd);padding:0 5px;background:var(--bg)}
+/* ---- Lesson video, tutor style: whiteboard stage, notebook, word-by-word captions ---- */
+.capl{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:12px;align-items:start}
+@media(max-width:800px){.capl{grid-template-columns:1fr}}
+.vscene{background-color:#161E1B!important;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px)!important;background-size:24px 24px!important;min-height:320px}
+.vscene .vt{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#E9B85B;animation:none}
+.vscene .ve{font-size:30px;animation:none}
+.vil svg{animation:none!important}
+.vc{font-size:17px;line-height:1.55;color:#8f9b94;min-height:3.2em}
+.vc .rv{opacity:1;transition:none}.vc .w{transition:color .15s}.vc .w.hw{color:#F4F2EA}
+.af{opacity:0;transform-box:fill-box;transform-origin:center;animation:vpop .55s cubic-bezier(.2,.9,.3,1.2) forwards}
+@keyframes vpop{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
+.dl{stroke-dasharray:var(--l,60);stroke-dashoffset:var(--l,60);animation:vdraw .5s ease forwards}
+@keyframes vdraw{to{stroke-dashoffset:0}}
+.gb{opacity:1;transform-origin:50% 100%;transform-box:fill-box;animation:vgrow .7s cubic-bezier(.2,.8,.3,1) both}
+@keyframes vgrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.pu{animation:vpulse 2.4s ease-in-out infinite}
+@keyframes vpulse{0%,70%,100%{stroke:#E9B85B;stroke-width:1}85%{stroke:#fff;stroke-width:2.5}}
+.caret{animation:vblink 1s steps(2) infinite}@keyframes vblink{to{opacity:0}}
+.nb{background:var(--card);border:1px solid var(--bd);padding:12px;display:flex;flex-direction:column;gap:8px;max-height:560px;overflow-y:auto}
+.nb h4{margin:0;font-size:11px;letter-spacing:.12em;color:var(--mut)}
+.nbc{border:1px solid var(--bd);padding:8px 10px;font-size:13px;opacity:.35;transition:opacity .4s,background .4s}
+.nbc b{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.nbc.on{opacity:1;background:rgba(233,184,91,.16);border-color:var(--acc)}
+.nbc.now{opacity:1;background:rgba(233,184,91,.32);border-color:var(--acc);box-shadow:inset 3px 0 0 var(--acc)}
+.nbg{font-weight:700;font-size:13px}
+.vctl .pill.pr{background:#E9B85B;color:#252B29;border-color:#E9B85B;font-weight:700}
+.qtag{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;color:#f0a79a;margin-bottom:6px}.qtag.t2{color:#E9B85B}.qtag span{font-size:10px;opacity:.8}.vq{background:rgba(192,57,43,.16)!important;border-top:1px solid #6b2f28}.vq b{font-size:16px;line-height:1.4}.vmore{display:inline-block}.vmore summary{list-style:none;cursor:pointer;display:inline-block}.vmore summary::-webkit-details-marker{display:none}.vlost{padding:12px 14px;background:#1D2924;border-top:1px solid #2c3b34;color:#F4F2EA}
+@media(prefers-reduced-motion:reduce){.af,.dl,.gb,.pu,.caret{animation:none;opacity:1;stroke-dashoffset:0;transform:none}}
+/* PWA 2: phone CSS, screens up to 600px only */
+@media(max-width:600px){
+body{overflow-x:hidden}
+header{padding:8px 10px;gap:8px}
+.logo{font-size:18px}
+nav{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;margin:0;padding-bottom:2px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:6px 10px;white-space:nowrap}
+#lang{max-width:96px;margin-left:auto}
+#acct{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+main{padding:14px 12px 96px}
+.hero{padding:20px 0 14px}
+.grid{grid-template-columns:1fr}
+.cells{max-width:100%}
+input[type=search],input[type=text],input[type=url],.fld,textarea,dialog select{font-size:16px}
+#panel{left:8px;right:8px;max-width:none;max-height:62vh}
+#fab{right:10px;padding:12px 16px}
+dialog{padding:16px;max-height:90vh;overflow-y:auto}
+.obw{padding:12px 16px 120px}
+.vctl{gap:6px;padding:8px}
+.topic{flex-wrap:wrap}
+}
+</style>
+</head>
+<body>
+<div id="off">You’re offline. Previously loaded content is still available; AI features need a connection.</div>
+<header>
+<a class="logo" href="#path" aria-label="Sprout home"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#174C3C"/><path d="M8 22l6-6 4 4 7-9" fill="none" stroke="#E9B85B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.5" fill="#A8BBA5"/></svg>Sprout</a>
+<nav aria-label="Main"><a href="#path" data-v="path">My path</a><a href="#library" data-v="library">Skills</a><a href="#lesson" data-v="lesson">Lesson</a><a href="#progress" data-v="progress">Progress</a><a href="#me" data-v="me">Me</a><a href="#ai" data-v="ai">Extras</a></nav>
+<select id="lang" aria-label="Language"></select><button class="ic" id="theme" aria-label="Toggle theme">◐</button><button class="pill" id="acct" style="min-height:44px">Sign in</button>
+</header>
+<main>
+<section class="view" id="v-home">
+<div class="hero"><h1>Become better at something. Every day.</h1><p>Practical skills, interactive 30-minute lessons, and tasks that turn what you know into what you can do.</p>
+<div class="row"><a href="#library"><button class="btn">Explore skills</button></a><a href="#lesson"><button class="btn alt">Try a lesson</button></a></div></div>
+<h2>How it works</h2>
+<div class="grid"><div class="card"><h3>1 · Choose a skill</h3><p class="small">150 skills across seven categories.</p></div><div class="card"><h3>2 · Learn interactively</h3><p class="small">Short teaching steps with questions along the way.</p></div><div class="card"><h3>3 · Practice</h3><p class="small">A real task with a visible rubric.</p></div><div class="card"><h3>4 · Track progress</h3><p class="small">Saved on this device, no punishing streaks.</p></div></div>
+<h2>Categories</h2><div class="grid" id="cats"></div>
+</section>
+
+<section class="view" id="v-path"></section><section class="view" id="v-skill"></section>
+<section class="view" id="v-library">
+<h1>Skill library</h1>
+<input type="search" id="q" placeholder="Search 150 skills…" aria-label="Search skills">
+<div class="chips" id="chips"></div>
+<p class="small" id="count"></p><div class="grid" id="skills"></div>
+</section>
+
+<section class="view" id="v-lesson">
+<span class="tag" id="ltag"></span>
+<h1 id="lh"></h1>
+<div class="bar" aria-label="Lesson progress"><i id="lp" style="width:0"></i></div>
+<div id="step" class="card" style="margin-top:14px"></div>
+</section>
+
+<section class="view" id="v-progress">
+<h1>Your progress</h1><div class="grid" id="stats"></div>
+<h2>Saved skills</h2><div id="saved" class="small"></div>
+<h2>Next skills (fixed rules)</h2><div id="recs" class="grid"></div><div id="recwhy"></div>
+<p><button class="btn alt" id="reset">Reset local data</button></p>
+</section>
+
+<section class="view" id="v-ai">
+<h1>Connections (optional)</h1>
+<div class="card"><label class="chk"><input type="checkbox" id="netsw"> Allow network requests</label><p class="small">Default: off. With this off, the app makes no network requests other than loading its own files, and no data leaves the device. Features that use the network when this is on: external AI server, translation server, embedded YouTube video, remote accounts (Supabase). Nothing is sent until you turn this on and enter an address.</p></div>
+<p>Status: <span class="pill" id="st">Offline</span></p>
+<div class="card"><p class="small">Paste your Colab/Ollama HTTPS tunnel address. It’s saved only on this device and is treated as a credential.</p>
+<div class="row"><input type="url" id="srv" placeholder="https://your-tunnel.example" style="flex:1;min-width:200px" aria-label="Server URL"><button class="btn" id="conn">Connect</button></div><p class="small" id="cmsg"></p></div>
+<div class="card" style="margin-top:12px"><b>Translation server (optional)</b><p class="small">Paste the address of a LibreTranslate-compatible server (your own, or one you have a key for). It translates the whole app and every lesson when Chrome’s built-in translator can’t. Saved on this device.</p><div class="row"><input type="url" id="ltu" placeholder="https://translate.example.com" style="flex:1;min-width:200px" aria-label="Translation server URL"><button class="btn" id="ltgo" style="width:auto">Save</button></div><input type="text" id="ltk" placeholder="API key (if your server needs one)" style="margin-top:8px" aria-label="Translation API key" autocomplete="off"><p class="small" id="ltm"></p></div>
+<p class="small">Until a server answers a health check, hint lookup uses the stored rules only.</p>
+<div class="card" style="margin-top:12px"><b>Keyboard shortcuts</b><p class="small"><kbd>1</kbd> path · <kbd>2</kbd> skills · <kbd>3</kbd> lesson · <kbd>4</kbd> progress · <kbd>5</kbd> me · <kbd>6</kbd> extras · <kbd>/</kbd> search skills<br>In a lesson: <kbd>n</kbd> next step · <kbd>b</kbd> back · <kbd>k</kbd> play or pause video<br>Shortcuts are ignored while a text field or dialog has focus.</p></div>
+</section>
+<section class="view" id="v-me"></section>
+</main>
+
+<button class="btn" id="fab">Hint lookup</button>
+<div class="card" id="panel" role="dialog" aria-label="Hint lookup"><strong>Hint lookup <span class="small" id="mode">(offline rules)</span></strong>
+<div id="msgs"><div class="m a">Enter one or more terms. Returns stored lesson points that contain them, with the matched terms listed. No match returns the number of points searched.</div></div>
+<div class="row"><input type="text" id="mi" placeholder="Term, e.g. SUM, range, knead" style="flex:1" aria-label="Search term"><button class="btn" id="send" style="width:auto">Look up</button></div></div>
+<div id="toast" role="status"></div>
+<dialog id="dlg" aria-label="Account"></dialog>
+<div id="ob"></div>
+
+<script>
+const NS="sprout_app_v1"; /* PWA 3: unique key so other apps on the same site never share or wipe this data */
+const $=s=>document.querySelector(s);
+let S={saved:[],done:0,score:[],theme:null,server:null,steps:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem(NS)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(NS,JSON.stringify(S))}catch(e){}};
+const toast=t=>{const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",2600)};
+
+const C=[
+["Cooking & Culinary Arts","Knife Skills & Prep|Cooking Grains & Legumes|Egg Mastery|Pan Sauces & Emulsions|Vegetable Roasting & Stir-Frying|Meat & Fish Searing|Basic Breads & Doughs|Quick Baking|Flavor Balancing & Seasoning|Homemade Stocks & Soups|Quick Pickling & Preserving|Coffee & Tea Brewing|Smoothies & Cold Blends|Meal Prepping & Batch Cooking|Food Storage & Fridge Organization|Nutrition Label Literacy|Visual Plating & Presentation|Dairy Basics|Spice Blending & Toasting|Kitchen Fire & Burn Safety"],
+["Coding, Apps & Digital Technology","Web Page Foundations|No-Code App Building|Python Scripting Basics|Workflow Automation|Spreadsheet Formulas & Logic|Spreadsheet Data Analysis|AI Prompt Engineering|Command Line / Terminal Navigation|Version Control Basics|Bot & Webhook Creation|Operating System Power-Use|Digital Security & Privacy|File & Cloud Organization|Email Productivity|Regular Expressions (Regex)|Interactive Form & Quiz Design|QR Codes & Custom Links|Basic Database Concepts|API Testing & Usage|Troubleshooting Wi-Fi & Networks|Digital Minimalism & Focus Setup|Markdown & Note Formatting|Browser DevTools & Bookmarklets|Smart Home Routines|E-Commerce Storefront Setup"],
+["Digital Media, Design & Content","Short-Form Video Editing|Photo Editing & Color Correction|Smartphone Photography Composition|Slide & Poster Layout Design|Voice Recording & Audio Cleanup|Persuasive Copywriting|Search Engine Optimization (SEO) Basics|Social Media Content Batching|UI Wireframing|Thumbnail & Cover Design|Storyboarding & Script Outlining|Color Palette Selection|Brand Kit Creation|Screen Recording & Tutorial Making|Newsletter Formatting & Delivery|Basic Motion & Transitions|Vector Icon & Shape Editing|Podcast Planning & Interviewing|Digital Portfolio Curation|Copyright & Fair Use Literacy"],
+["Home, Clothing & Practical Trades","Hand Sewing & Mending|Sewing Machine Basics|Clothing Care & Stain Removal|Space-Saving Packing & Folding|Basic Plumbing Fixes|Wall Repair & Mounting|Power Drill & Fastener Use|Home Electrical Safety|Caulking & Sealing|Door & Hardware Maintenance|HVAC & Appliance Upkeep|Essential Everyday Knots|Bicycle Maintenance|Roadside Car Readiness|Houseplant Care & Propagation|Leather & Shoe Care|Gift Wrapping|Furniture Assembly & Leveling|Basic Wood Sanding & Finishing|Emergency Water & Gas Shutoffs|Pest Prevention & Natural Deterrents|Window & Screen Repair|Knife & Tool Rust Removal|Composting & Soil Basics|Fire Building & Safety"],
+["Communication, Languages & Social Skills","ASL Sign Language Essentials|New Language Core Vocabulary|Foreign Script Reading|Active Listening & Summarizing|Name & Face Memory Techniques|Constructive Feedback Delivery|Everyday Conversation & Small Talk|Clear Action-Oriented Writing|Conflict De-escalation|Boundary Setting & Saying “No”|Personal Pitching & Introductions|Body Language & Presence|Filler-Word Elimination|Everyday Price & Bill Negotiation|Sincere Apologies & Repair|Storytelling for Anecdotes|NATO Phonetic Alphabet|Group Decision Facilitation|Vocal Projection & Clarity|Meaningful Thank-You Notes|Giving Clear Directions|Networking & Follow-Ups|Digital Tone & Etiquette|Interviewing & Questioning|Cross-Cultural Greeting & Etiquette Basics"],
+["Arts, Crafts & Music","Observational Sketching|Shading & Perspective Basics|Watercolor Fundamentals|Color Mixing & Matching|Hand Lettering & Faux Calligraphy|Sketchnoting & Visual Doodling|Basic Origami & Paper Folding|Guitar or Ukulele Essentials|Rhythm & Beat Literacy|Reading Music Tabs or Sheet Basics|Crochet Foundations|Knitting Foundations|Macramé & Braiding|Bookbinding & Paper Making|Block Printing & Stamp Carving|Floral Arranging|Structured Poetry Writing|Card & Coin Sleight of Hand|Three-Ball Juggling|Foundational Dance Steps"],
+["Health, Money & Personal Organization","Emergency Life-Saving Response|Everyday First Aid|Paper Map & Compass Navigation|Time-Blocking & Task Batching|Weekly Reviews & Inbox Clearing|Mental Math Shortcuts|Memory Systems|Strategic Skimming & Retention|Rapid Stress Regulation|Body Mechanics & Mobility|Situational Awareness & Self-Defense|Personal Cash Flow & Net Worth Tracking|Credit, Interest & Tax Basics|Touch Typing|Habit Stacking & Evening Resets"]
+];
+const SK=[];C.forEach((c,ci)=>c[1].split("|").forEach(n=>SK.push({n,ci})));
+const SAFE=new Set(["Kitchen Fire & Burn Safety","Home Electrical Safety","Emergency Life-Saving Response","Everyday First Aid","Basic Plumbing Fixes","Emergency Water & Gas Shutoffs","Fire Building & Safety","Situational Awareness & Self-Defense","Meat & Fish Searing"]);
+let cat=-1;
+function renderCats(){$("#cats").innerHTML=C.map((c,i)=>`<div class="card"><h3>${c[0]}</h3><p class="small">${c[1].split("|").length} skills</p><button class="btn alt" data-c="${i}">Explore</button></div>`).join("")}
+function renderChips(){$("#chips").innerHTML=[`<button class="chip ${cat<0?"on":""}" data-c="-1">All (150)</button>`].concat(C.map((c,i)=>`<button class="chip ${cat===i?"on":""}" data-c="${i}">${c[0].split(",")[0].split(" &")[0]}</button>`)).join("")}
+function renderSkills(){
+const q=$("#q").value.toLowerCase().trim();
+const L=SK.filter(s=>(cat<0||s.ci===cat)&&(!q||s.n.toLowerCase().includes(q)||C[s.ci][0].toLowerCase().includes(q)));
+$("#count").textContent=L.length+" skills";
+$("#skills").innerHTML=L.map(s=>{const saved=S.saved.includes(s.n),ready=!!SPEC[s.n];
+return `<div class="card"><span class="small">${C[s.ci][0]}</span><h3>${s.n}</h3>
+<p class="small">${ready?"<span class='tag'>Full lesson</span>":"Generic animated lesson (skill-specific content still to be written)"}${SAFE.has(s.n)?"<br>⚠ Safety-related: needs reviewed content and guidance on when to seek professional help.":""}</p>
+<div class="row"><button class="btn alt" data-s="${s.n.replace(/"/g,"&quot;")}">${saved?"Saved ✓":"Save"}</button><button class="btn" data-d="${s.n.replace(/"/g,"&quot;")}">Open</button></div></div>`}).join("")}
+
+const STEPS0=[
+{t:"Introduction (3 min)",h:`<p>Formulas let a spreadsheet do the arithmetic for you. Today you’ll learn <b>SUM</b> and <b>IF</b>, then try a small task.</p><div class="cells" aria-hidden="true"><span>A1</span><span class="hl">12</span><span class="hl">8</span><span class="hl">15</span><span class="hl">5</span><span>A5</span><span>…</span><span>…</span><span>…</span><span>…</span></div><p class="small">Highlighted cells are the range a formula reads.</p>`},
+{t:"Checkpoint 1",q:"Which formula adds all values from A1 to A10?",o:["=ADD(A1:A10)","=SUM(A1:A10)","=TOTAL(A1:A10)","=COUNT(A1:A10)"],a:1,e:"SUM adds numbers in a range. COUNT only counts how many cells hold numbers, and ADD and TOTAL aren’t spreadsheet functions."},
+{t:"Checkpoint 2",q:"B2 holds 70. What does =IF(B2>=60,\"Pass\",\"Retry\") return?",o:["Pass","Retry","70","An error"],a:0,e:"70 is at least 60, so the test is true and IF returns the first result, “Pass”."},
+{t:"Practical task",task:1,tt:"Build a small sales table (5 rows) and write the formulas you would use to total revenue and flag any row over 100 as “High”.",rub:["Uses SUM over a range (40%)","Uses IF with a clear test (40%)","Explains the result in a sentence (20%)"],kw:[[/sum\s*\(/,"SUM"],[/if\s*\(/,"IF"]]},
+{t:"Recap",h:`<p><b>Key takeaways</b></p><ul><li>A formula starts with = and reads a range like A1:A10.</li><li>SUM adds; COUNT counts; IF chooses between two results.</li></ul>`,fin:1}];
+const LG=[["en","English"],["zh","Mandarin Chinese"],["hi","Hindi"],["es","Spanish"],["ar","Modern Standard Arabic"],["fr","French"],["bn","Bengali"],["pt","Portuguese"],["ru","Russian"],["id","Indonesian"],["ur","Urdu"],["de","Standard German"],["ja","Japanese"],["pcm","Nigerian Pidgin"],["arz","Egyptian Arabic"],["mr","Marathi"],["vi","Vietnamese"],["te","Telugu"],["sw","Swahili"],["ha","Hausa"],["tr","Turkish"],["pnb","Western Punjabi"],["fil","Tagalog / Filipino"],["ta","Tamil"],["yue","Yue Chinese (Cantonese)"],["wuu","Wu Chinese (Shanghainese)"],["fa","Persian (Farsi)"],["ko","Korean"],["th","Thai"],["jv","Javanese"],["it","Italian"],["gu","Gujarati"],["apc","Levantine Arabic"],["am","Amharic"],["kn","Kannada"],["bho","Bhojpuri"],["apd","Sudanese Arabic"],["nan","Min Nan Chinese (Hokkien)"],["hak","Hakka"],["ro","Romanian"],["ig","Igbo"],["om","Oromo"],["az","Azerbaijani"],["uk","Ukrainian"],["pa","Eastern Punjabi"],["or","Odia (Oriya)"],["nl","Dutch"],["my","Burmese"],["mg","Malagasy"],["el","Greek"]];
+const RTL=new Set(["ar","arz","apc","apd","ur","fa","pnb"]);
+const K=["home","skills","lesson","progress","ai","h1","sub","tutor","lib","explore","try"];
+const TR={
+es:["Inicio","Habilidades","Lección","Progreso","Extras","Mejora en algo. Cada día.","Habilidades prácticas, lecciones interactivas de 30 minutos y tareas que convierten lo que sabes en lo que sabes hacer.","Buscar pista","Biblioteca de habilidades","Explorar habilidades","Probar una lección"],
+fr:["Accueil","Compétences","Leçon","Progrès","Extras","Progressez dans quelque chose. Chaque jour.","Des compétences pratiques, des leçons interactives de 30 minutes et des tâches qui transforment ce que vous savez en ce que vous savez faire.","Chercher un indice","Bibliothèque de compétences","Explorer les compétences","Essayer une leçon"],
+sw:["Nyumbani","Ujuzi","Somo","Maendeleo","Ziada","Kuwa bora katika jambo fulani. Kila siku.","Ujuzi wa vitendo, masomo shirikishi ya dakika 30, na kazi zinazogeuza unachojua kuwa unachoweza kufanya.","Tafuta kidokezo","Maktaba ya ujuzi","Chunguza ujuzi","Jaribu somo"],
+ar:["الرئيسية","المهارات","الدرس","التقدم","إضافات","تحسّن في شيء ما. كل يوم.","مهارات عملية ودروس تفاعلية مدتها 30 دقيقة ومهام تحوّل ما تعرفه إلى ما تستطيع فعله.","بحث عن تلميح","مكتبة المهارات","استكشف المهارات","جرّب درساً"]};
+const MAP=["nav a[data-v=home]","nav a[data-v=library]","nav a[data-v=lesson]","nav a[data-v=progress]","nav a[data-v=ai]",".hero h1",".hero p","#fab","#v-library h1",".hero .btn:not(.alt)",".hero .btn.alt"];
+const EN=[];
+const langName=()=>(LG.find(l=>l[0]===(S.lang||"en"))||LG[0])[1];
+function renderLang(ch){const sel=$("#lang");
+if(!sel.options.length){sel.innerHTML=LG.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join("");MAP.forEach((m,i)=>{const e=document.querySelector(m);EN[i]=e?e.textContent:""});sel.onchange=()=>{S.lang=sel.value;save();renderLang(true)}}
+const c=S.lang||"en";sel.value=c;const d=TR[c];
+MAP.forEach((m,i)=>{const e=document.querySelector(m);if(e)e.textContent=d?d[i]:EN[i]});
+document.documentElement.lang=c;document.documentElement.dir=RTL.has(c)?"rtl":"ltr";
+if(ch&&c!=="en"&&!d)toast("The interface isn’t translated into "+langName()+" yet, so it shows English. Text is translated by Chrome’s on-device translator or an enabled translation server (Extras).")}
+
+const aiH=()=>({"Content-Type":"application/json"});
+const tutorSys=()=>{const o=S.ob||{},n=S.cs||"Spreadsheet Formulas & Logic",f=Object.keys(S.sel||{}).filter(k=>k.startsWith(n+"|")).map(k=>k.split("|")[1]).join(", ");return"You are a patient, encouraging tutor for the skill “"+n+"”. Give hints before answers. Reply in "+langName()+"."+(o.goal?" The learner’s goal: "+o.goal+".":"")+(o.lvl?" Experience: "+o.lvl+".":"")+((o.help||[]).length?" They want: "+o.help.join(", ")+".":"")+(o.txt?" They added: "+o.txt:"")+(f?" Topics they chose to focus on: "+f+".":"")};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+const how=h=>`<details class="how"><summary>How this was calculated</summary>${h}</details>`;
+const wrap=(t,n)=>{const o=[];let l="";String(t).split(" ").forEach(w=>{if((l+" "+w).trim().length>n&&l){o.push(l);l=w}else l=(l+" "+w).trim()});if(l)o.push(l);return o.slice(0,3)};
+const tl=(x,y,t,n,mid)=>wrap(t,n).map((l,i)=>`<text x="${x}" y="${y+i*15}" fill="#F4F2EA" font-size="12" ${mid?'text-anchor="middle"':""}>${esc(l)}</text>`).join("");
+function art(a){if(!a||!a.length)return"";const k=a[0],it=a.slice(1).map(String);let s="",H=130;
+if(k==="steps"&&it.length){const w=Math.max(60,Math.min(150,(540-(it.length-1)*22)/it.length));it.forEach((t,i)=>{const x=10+i*(w+22);s+=`<g class="af" style="animation-delay:${i*.5}s"><rect class="pu" style="animation-delay:${it.length*.5+i*.6}s" x="${x}" y="25" width="${w}" height="74" rx="12" fill="#1D2924" stroke="#E9B85B"/>${tl(x+w/2,52,t,Math.floor(w/7),1)}</g>${i<it.length-1?`<path class="dl" style="--l:36;animation-delay:${i*.5+.35}s" d="M${x+w+2} 62h16m-5-6l5 6-5 6" fill="none" stroke="#E9B85B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`:""}`});H=125}
+else if(k==="bars"&&it.length){const v=it.map(x=>x.split(":")),m=Math.max(...v.map(x=>+x[1]||1)),w=Math.min(90,520/v.length-16);v.forEach((b,i)=>{const h=Math.max(8,((+b[1]||1)/m)*90),x=30+i*(w+16);s+=`<g><rect class="gb" style="animation-delay:${i*.4}s" x="${x}" y="${105-h}" width="${w}" height="${h}" rx="6" fill="#E9B85B"/><text class="af" style="animation-delay:${i*.4+.5}s" x="${x+w/2}" y="122" fill="#F4F2EA" font-size="12" text-anchor="middle">${esc(b[0])}</text></g>`});s+=`<path class="dl" style="--l:560" d="M14 106h532" stroke="#3a4a42" stroke-width="1.5" fill="none"/>`;H=135}
+else if(k==="grid"&&it.length){const R=it.map(r=>r.split("|")),cw=Math.min(120,540/Math.max(...R.map(r=>r.length)));R.forEach((r,y)=>r.forEach((c,x)=>{const h=c[0]==="*",t=h?c.slice(1):c;s+=`<g class="af" style="animation-delay:${(y+x)*.12}s"><rect x="${10+x*cw}" y="${8+y*30}" width="${cw-4}" height="26" rx="4" fill="${h?"#E9B85B":y?"#1D2924":"#2c3b34"}" stroke="#3a4a42"/><text x="${10+x*cw+cw/2-2}" y="${26+y*30}" font-size="12" text-anchor="middle" fill="${h?"#252B29":"#F4F2EA"}">${esc(t)}</text></g>`}));H=16+R.length*30}
+else if(k==="code"&&it.length){s=`<rect x="10" y="8" width="540" height="${it.length*24+20}" rx="10" fill="#0a100e" stroke="#3a4a42"/>`+it.map((l,i)=>`<text class="af" style="animation-delay:${i*.5}s" x="26" y="${36+i*24}" fill="#A8BBA5" font-family="monospace" font-size="14">${esc(l)}</text>`).join("")+`<rect class="caret af" style="animation-delay:${it.length*.5}s,0s" x="26" y="${22+it.length*24}" width="8" height="16" fill="#E9B85B"/>`;H=it.length*24+40}
+else if(k==="cmp"&&it.length){it.slice(0,2).forEach((c,i)=>{const p=c.split("|"),x=10+i*275;s+=`<g class="af" style="animation-delay:${i*.5}s"><rect x="${x}" y="8" width="262" height="${40+(p.length-1)*24}" rx="12" fill="#1D2924" stroke="${i?"#A8BBA5":"#E9B85B"}"/><text x="${x+14}" y="32" fill="#E9B85B" font-size="14" font-weight="700">${esc(p[0])}</text>${p.slice(1).map((l,j)=>`<text x="${x+14}" y="${56+j*24}" fill="#F4F2EA" font-size="13">${esc(l)}</text>`).join("")}</g>`});H=60+(Math.max(...it.slice(0,2).map(c=>c.split("|").length))-1)*24}
+else if(k==="check"&&it.length){it.forEach((t,i)=>{s+=`<g class="af" style="animation-delay:${i*.5}s"><circle cx="24" cy="${24+i*34}" r="11" fill="#2e8b57"/><path class="dl" style="--l:20;animation-delay:${i*.5+.25}s" d="M18 ${24+i*34}l4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="46" y="${29+i*34}" fill="#F4F2EA" font-size="14">${esc(t.length>62?t.slice(0,61)+"…":t)}</text></g>`});H=it.length*34+14}
+else if(k==="notes"&&it.length>=2){for(let j=0;j<it.length;j+=2){const y=8+(j/2)*88;s+=`<g class="af" style="animation-delay:${j*.25}s"><rect x="10" y="${y}" width="540" height="80" rx="12" fill="#1D2924" stroke="${j?"#A8BBA5":"#E9B85B"}"/><text x="24" y="${y+22}" fill="#E9B85B" font-size="13" font-weight="700">${esc(it[j])}</text>${tl(24,y+40,it[j+1]||"",78)}</g>`}H=16+Math.ceil(it.length/2)*88}
+return s?`<svg viewBox="0 0 560 ${H}" role="img" aria-label="Illustration" style="width:100%;max-width:560px">${s}</svg>`:""}
+
+const LES={
+"Spreadsheet Formulas & Logic":{yt:["Getting Started with Formulas and Functions in Excel [Full Course]","https://www.youtube.com/watch?v=7_OvFYbZzJM"],
+sc:[
+["▦","What a formula really is","A spreadsheet cell can hold a value, like 12, or a formula, like =B2*C2. A formula always starts with an equals sign. Instead of typing the answer, you describe how to get it, and the sheet recalculates automatically whenever the numbers behind it change. That is the whole power of a spreadsheet.","A formula starts with = and recalculates automatically.",["grid","Item|Qty|Price|Total","Pens|10|2|*=B2*C2","Ink|4|5|=B3*C3"]],
+["📍","Cells, references and ranges","Every cell has an address made from its column letter and row number, such as B2. A range joins two addresses with a colon: B2:B5 means every cell from B2 down to B5. Formulas use these addresses instead of typed numbers, which is why changing a quantity updates the total straight away.","B2 is one cell; B2:B5 is a range of cells.",["grid","A|B|C","Rent|*900|","Food|*450|","Bus|*60|"]],
+["∑","SUM, AVERAGE and COUNT","Three functions cover most beginner needs. SUM adds a range, AVERAGE gives the mean, and COUNT tells you how many cells contain numbers. For example, =SUM(B2:B5) adds four cells at once. Type the function name, an opening bracket, the range, and a closing bracket, then press Enter to see the result.","SUM adds, AVERAGE averages, COUNT counts numbers.",["steps","=SUM","(","B2:B5",")","Enter"]],
+["📌","Relative and absolute references","When you copy a formula down a column, its references shift with it: B2 becomes B3, then B4. That is a relative reference, and it is usually what you want. Sometimes one cell must stay fixed, such as a tax rate. Put dollar signs around it, like $F$1, to lock it. This is an absolute reference.","Relative references shift when copied; $F$1 stays fixed.",["cmp","Relative|B2 becomes B3|B3 becomes B4","Absolute|$F$1 stays|$F$1 stays"]],
+["❓","Making decisions with IF",`IF lets a formula choose. It takes three parts: a test, the result if the test is true, and the result if it is false. Writing =IF(B2>=60,"Pass","Retry") checks whether B2 is at least 60 and shows Pass or Retry. Text results go inside quotation marks, numbers do not.`,"IF(test, result if true, result if false).",["steps","Test: B2>=60","If true: Pass","If false: Retry"]],
+["🔗","AND, OR and conditional totals",`AND needs every test to be true, while OR needs only one. You can place them inside IF, as in =IF(AND(B2>=60,C2>=60),"Pass","Retry"). SUMIF adds only the cells that meet a condition: =SUMIF(A2:A9,"Pens",B2:B9) totals the Pens rows. COUNTIF counts matching cells the same way.`,"AND/OR combine tests; SUMIF and COUNTIF total by condition.",["cmp","AND|all tests true|stricter","OR|any test true|looser"]],
+["🧯","Reading and fixing errors","Errors are clues. #DIV/0! means you divided by zero or by an empty cell. #NAME? means the sheet does not recognise a word, often a typo in a function name. #REF! means a referenced cell was deleted. Click the cell, read the formula bar, and trace each reference. Fix one cause at a time.","Read the error code, then check the formula bar.",["check","#DIV/0! means divide by empty","#NAME? means a typo in a name","#REF! means a deleted cell"]],
+["📊","Putting it together","Plan before you type. Write down the question, such as total revenue by product. Enter clean data with one record per row. Add formulas for totals and checks. Then use a chart to show the result. Test with a number you can verify by hand, and name your columns clearly so the sheet makes sense later.","Plan, enter clean data, add formulas, check by hand.",["bars","Pens:20","Ink:20","Paper:35"]]],
+cp:[[2,"A1:A3 hold 2, 3 and 5. What does =SUM(A1:A3) return?",["10","8","235","An error"],0,"SUM adds the numbers: 2 + 3 + 5 = 10."],
+[3,"A tax rate sits in F1 and you copy a formula down 20 rows. How should the formula refer to F1?",["$F$1","F1","f 1","F-1"],0,"Dollar signs lock the reference so it does not shift when copied."],
+[4,`B2 holds 70. What does =IF(B2>=60,"Pass","Retry") return?`,["Pass","Retry","70","An error"],0,"70 is at least 60, so the test is true and IF returns the first result."],
+[5,"Which formula totals B2:B9 only where column A says Pens?",[`=SUMIF(A2:A9,"Pens",B2:B9)`,"=SUM(Pens)","=COUNT(A2:A9)",`=IF(Pens,B2:B9)`],0,"SUMIF takes the range to test, the condition, then the range to add."]]},
+"Python Scripting Basics":{yt:["Python for Beginners - The Basics","https://www.youtube.com/watch?v=EXLGWVm2EUw"],
+sc:[
+["🐍","What Python is","Python is a programming language known for readable code. A program is a list of instructions the computer follows from top to bottom, one line at a time. You write them in a text file or a notebook, then run them. Python ignores blank lines, and a hash sign starts a comment that is only for humans.","A program is instructions run top to bottom; # starts a comment.",["code","# my first program",`print("Hello")`]],
+["💬","Showing text with print()",`The print function displays something on the screen. Put the text inside quotation marks and inside the brackets, like print("Hello, world"). Text in quotes is called a string. Numbers need no quotes, so print(2 + 3) shows 5. A very common beginner error is forgetting a closing quote or bracket.`,"print() displays strings and numbers; strings need quotes.",["code",`print("Hello, world")`,"print(2 + 3)   # shows 5"]],
+["📦","Variables store values",`A variable is a name that holds a value. Write name = "Amina" to store the text, then use name later instead of retyping it. The single equals sign means store this value, not is equal to. Choose clear names such as price or total, with no spaces, and remember that Name and name are different in Python.`,"A variable is a name for a stored value; = stores it.",["steps","name","=",`"Amina"`,"stored"]],
+["⌨️","Asking the user with input()",`The input function pauses the program and waits for the user to type, then returns what they typed as text. Combine it with a variable: name = input("Your name? "). The prompt inside the brackets is shown to the user. Remember that input always gives text, even if the person types digits.`,"input() returns what the user typed, always as text.",["code",`name = input("Your name? ")`,"print(name)"]],
+["🧩","Joining text together",`Use the plus sign to join strings: "Hello, " + name. An f-string is neater: write f"Hello, {name}!" and Python puts the variable inside the braces. Both give a personalised greeting. To join a number to text with plus you must convert it with str(), but f-strings do that for you.`,`Join text with + or an f-string like f"Hi {name}".`,["code",`name = input("Name? ")`,`print(f"Hello, {name}!")`]],
+["🔀","Decisions with if","Programs can choose. An if statement tests a condition and runs the indented lines only when it is true. Add else for the other case. The colon at the end of the if line and the indentation of the next line are both required, and Python will complain if they are missing.","if runs indented code only when the condition is true.",["code","age = 17","if age >= 18:",`    print("Adult")`,"else:",`    print("Minor")`]],
+["🛠️","Reading errors and debugging","When Python fails, it prints an error with a line number and a type. SyntaxError means the code is not valid, often a missing quote, bracket or colon. NameError means you used a name you never created, often a typo. Read the last line first, go to the line number, and fix one thing at a time.","Read the last error line, go to the line number, fix one thing.",["check","SyntaxError: missing quote or colon","NameError: typo in a name","Fix one thing, run again"]]],
+cp:[[2,"Which line stores the text Amina in a variable called name?",[`name = "Amina"`,`"Amina" = name`,"store name Amina",`name == "Amina"`],0,"The variable name goes on the left of a single equals sign."],
+[3,"A user types 25 into input(). What type of value do you get back?",["Text (a string)","An integer","A decimal","Nothing"],0,"input always returns text; convert with int() if you need a number."],
+[5,"What must come at the end of an if line?",["A colon, followed by indented lines","A semicolon","Curly brackets","Nothing"],0,"Python needs the colon and the indentation to know which lines belong to the if."]],
+k:{tt:"Write a program that asks for the user’s name and prints a personalised greeting. Paste your code below.",rub:["Uses input() to ask for the name (40%)","Uses print() to show a greeting (40%)","Greeting includes the name (20%)"],kw:[[/input\s*\(/,"input()"],[/print\s*\(/,"print()"]]}},
+"Egg Mastery":{yt:["How to Cook Eggs 7 Ways | Easy Recipes for Beginners","https://www.youtube.com/watch?v=Z0huSl9bds4"],
+sc:[
+["🥚","Know your egg","An egg is mostly protein. The white starts to set at about 62 degrees Celsius and the yolk a few degrees higher. Gentle heat gives tender results, while fierce heat tightens the proteins, squeezes out water and makes eggs rubbery. Every method in this lesson is really about controlling temperature and time.","Gentle heat keeps eggs tender; high heat makes them rubbery.",["cmp","Gentle heat|tender|creamy","Fierce heat|rubbery|dry"]],
+["🍳","Heat and the pan","Use a non-stick or well-seasoned pan and set the heat to low or medium. Add a little butter or oil and wait until it is warm, not smoking. Crack eggs into a small bowl first so you can remove shell pieces. Keep a heat-proof spatula and a lid nearby, and never leave a hot pan unattended.","Start with a warm pan on low to medium heat; crack eggs into a bowl first.",["steps","Warm pan","Add fat","Crack in bowl","Cook"]],
+["🥣","Soft, creamy scrambled eggs","Whisk two or three eggs with a pinch of salt. Pour them into the warm buttered pan over low heat and stir slowly with a spatula, pulling the eggs across the base. Lift the pan off the heat while they still look slightly wet, because the remaining heat finishes them. This takes about two to three minutes.","Stir slowly on low heat and stop while still slightly wet.",["steps","Whisk and salt","Low heat","Stir slowly","Stop while wet"]],
+["⏱️","Boiling: soft to hard","Lower eggs gently into simmering water with a spoon. About six minutes gives a set white and a runny yolk, eight gives a jammy yolk, and ten to twelve gives a firm yolk. Move the eggs straight into cold water to stop the cooking and make them easier to peel. Timing starts when the eggs go into the water.","6 min runny, 8 jammy, 10 to 12 firm; cool in cold water.",["bars","6 min:6","8 min:8","11 min:11"]],
+["☀️","Fried and poached","For a fried egg, cook on medium-low until the white is set, and spoon a little hot fat over the top for a gently cooked yolk. For poaching, use barely trembling water with a splash of vinegar, stir a gentle swirl, slide the egg in, and lift it out after about three minutes with a slotted spoon.","Fry on medium-low; poach in barely trembling water for about 3 minutes.",["cmp","Fried|medium-low heat|set white","Poached|gentle simmer|about 3 min"]],
+["🧼","Egg safety and storage","Raw eggs can carry bacteria, so wash your hands and tools after touching them and keep eggs cold. Cook eggs until the white and yolk are fully set when serving young children, older adults, pregnant people or anyone unwell. Store eggs in the fridge, use them before the date, and throw away any that are cracked or smell off.","Keep eggs cold, wash hands, and cook fully for vulnerable people.",["check","Keep eggs cold","Wash hands and tools","Cook fully for vulnerable people"]],
+["🔥","Hot pans and burns","Pans, water and steam can burn. Turn handles inward and dry your tools before they touch hot oil. If a small pan of oil catches fire, turn off the heat and slide a lid over it. Never throw water on a grease fire. Cool a minor burn under running cool water for at least twenty minutes, and get medical help for serious burns.","Cool minor burns under running water; smother grease fires, never use water.",["steps","Handles inward","Lid on grease fire","Cool burn 20 min","Seek help if serious"]]],
+cp:[[2,"Which heat gives creamy scrambled eggs?",["Low and slow","The highest heat","No heat at all","Boiling water"],0,"Gentle heat sets the proteins slowly, so the eggs stay soft."],
+[3,"A jammy soft-boiled egg usually needs about:",["8 minutes","30 seconds","25 minutes","1 hour"],0,"Eight minutes gives a set white and a jammy yolk; six gives a runny one."],
+[5,"For which group should eggs be cooked until fully set?",["Young children, older adults, pregnant people and anyone unwell","Only professional chefs","Nobody","Only people who dislike runny eggs"],0,"Raw or runny eggs can carry bacteria that are more dangerous to vulnerable people."],
+[6,"A small pan of oil catches fire. What should you do?",["Turn off the heat and slide a lid over it","Throw water on it","Carry it outside","Blow on it"],0,"A lid cuts off the oxygen. Water makes a grease fire spread."]],
+k:{tt:"Cook eggs your preferred way. Describe the heat level, timing and how the result turned out. Take care around hot pans and water.",rub:["States the heat level (30%)","States the timing (30%)","Describes the result honestly (40%)"],kw:[[/low|medium|high|heat/,"heat level"],[/minute|second|\bmin\b/,"timing"]]}},
+"Smartphone Photography Composition":{yt:["Smartphone Photography Tips: Learn Basic Composition & Rule of Thirds","https://www.youtube.com/watch?v=qBWe2oHQzUg"],
+sc:[
+["📱","Why composition matters","Composition is how you arrange things inside the frame. The same subject can look dull or striking depending on where you stand, what you include and what you leave out. Good composition guides the viewer’s eye to your subject. You do not need an expensive camera, because composition is a thinking skill that works with any phone.","Composition guides the eye to your subject.",["steps","Subject","Frame","Light","Tap"]],
+["🔲","The rule of thirds","Turn on your camera grid. It divides the frame into nine equal parts with two vertical and two horizontal lines. Place your subject on a line or where lines cross instead of dead centre. This often looks more balanced and leaves room for the subject to look into or move toward.","Place subjects on grid lines or intersections.",["grid"," | | ","|*Subject| "," | | "]],
+["➡️","Leading lines and framing","Look for lines that point toward your subject, such as roads, fences, shadows or railings. They pull the eye into the picture. Natural frames, such as a doorway or branches, add depth by surrounding the subject. Step sideways until the line leads cleanly to your subject and nothing distracting cuts across it.","Lines and natural frames lead the eye to the subject.",["steps","Find a line","Point to subject","Frame it"]],
+["☀️","Working with light","Light matters more than almost anything. Soft light, from a cloudy sky or a shaded window, flatters faces and avoids harsh shadows. Early morning and late afternoon give warm, gentle side light. Avoid strong overhead sun on faces: move into shade or turn so the light falls from the side. Tap your subject to set exposure.","Soft side light flatters; tap the subject to set exposure.",["cmp","Harsh noon sun|hard shadows|squinting","Soft side light|gentle shadows|depth"]],
+["🧹","Backgrounds and negative space","Before you tap, scan the edges and the background. A pole growing out of a head or a bright bin in the corner can ruin a good photo. Change your angle, move closer, or wait for a person to walk out of frame. Empty space around a subject, called negative space, can make it feel calm and clear.","Check edges and background; use empty space on purpose.",["check","Scan the edges","Remove clutter","Use empty space"]],
+["📐","Angles and distance","Do not always shoot from standing height. Crouch for a low angle that makes subjects look strong, or shoot from above for flat-lay food and objects. Move your feet instead of pinch-zooming, because zoom lowers quality. Keep the phone steady by tucking your elbows in, and tap the screen to focus where it matters.","Change your height and move your feet instead of zooming.",["cmp","Low angle|strong|dramatic","High angle|overview|flat-lay"]],
+["🔁","Review and improve","Take several versions of one scene, then compare them. Ask what the eye sees first, whether anything distracts, and whether the light helps. Delete the weakest frames and keep the best. Each week, pick one idea from this lesson and practise it on purpose. Deliberate practice improves your eye faster than random snapping.","Shoot variations, compare, keep the best, practise one idea at a time.",["steps","Shoot 5","Compare","Keep best","Repeat"]]],
+cp:[[1,"The rule of thirds suggests placing the subject:",["Near a grid line or intersection","Always dead centre","Only in a corner","Outside the frame"],0,"Off-centre placement usually feels more balanced and dynamic."],
+[2,"What do leading lines do in a photo?",["Pull the viewer’s eye toward the subject","Hide the subject","Add a border","Reduce the light"],0,"Roads, fences and shadows guide the eye into the picture."],
+[3,"Which light usually flatters faces?",["Soft side light","Harsh overhead noon sun","Flash in a mirror","No light"],0,"Soft light avoids harsh shadows under the eyes and nose."],
+[5,"Instead of pinch-zooming you should usually:",["Move your feet closer","Zoom to the maximum","Always use flash","Tilt the phone"],0,"Zooming digitally lowers quality; moving closer keeps it sharp."]],
+k:{tt:"Take one photo using the rule of thirds. Describe where you placed the subject, what light you used and what you would change.",rub:["Explains subject placement (40%)","Describes the light (30%)","Suggests an improvement (30%)"],kw:[[/third|grid|intersection/,"rule of thirds"],[/light|sun|shadow/,"light"]]}},
+"Active Listening & Summarizing":{yt:["Mastering Summarizing and Paraphrasing: The Keys to Active Listening","https://www.youtube.com/watch?v=HUXF3g7wYQg"],
+sc:[
+["👂","Hearing versus listening","Hearing is automatic, but listening is a skill. Most of us listen while preparing our own reply, so we miss half of what is said. Active listening means giving full attention to the speaker, trying to understand their meaning and feelings, and showing that you understood. It builds trust and prevents misunderstandings at home and at work.","Active listening means understanding, not preparing a reply.",["cmp","Hearing|automatic|passive","Listening|chosen|active"]],
+["📵","Give full attention","Put your phone away, face the speaker and keep relaxed eye contact where it is comfortable and culturally appropriate. Notice tone and body language as well as words. Resist the urge to interrupt or finish their sentences. A short pause before you reply shows that you are thinking about what they said, not waiting for your turn.","Remove distractions, don’t interrupt, pause before replying.",["check","Phone away","Face the speaker","No interrupting"]],
+["🔁","Paraphrasing",`Paraphrasing means saying back, in your own words, what you heard. Start with phrases such as "So you are saying" or "It sounds like". This lets the speaker confirm or correct you. Do not copy their exact words like a parrot, and do not add your opinion. Keep it short and neutral.`,"Paraphrase briefly in your own words to check understanding.",["steps","Listen","So you’re saying…","They confirm"]],
+["❤️","Reflecting feelings","People often share facts, but the feeling is the real message. Name the emotion you notice, tentatively: You sound frustrated, or That must have been a relief. If you guess wrong, the speaker will correct you, and that still helps. Naming feelings shows empathy without needing to solve anything.","Name the feeling tentatively to show empathy.",["cmp","Facts|what happened|details","Feelings|how it felt|the real message"]],
+["❓","Open questions","Closed questions can be answered with yes or no, so they end the conversation. Open questions begin with what, how or tell me about, and invite more detail. What was that like for you? works better than Were you upset? Ask one question at a time and then wait for the whole answer.","Open questions (what, how, tell me) invite detail.",["cmp","Closed|Were you upset?|yes or no","Open|How did that feel?|detail"]],
+["📝","Summarizing","A good summary has three parts: the main point, the key details, and any next step or decision. Aim for two or three sentences. Check it with the speaker by asking whether you got it right. Summaries are powerful at the end of meetings and difficult conversations because they give everyone the same shared picture.","Summary = main point + key details + next step; then check it.",["steps","Main point","Key details","Next step","Did I get it right?"]],
+["🚫","Common mistakes","Common mistakes include interrupting, giving advice too early, saying I know exactly how you feel, changing the subject to yourself, and checking your phone. Advice can wait until it is asked for. If you notice yourself drifting, bring your attention back to the speaker’s words and breathe.","Avoid interrupting, early advice and turning the topic to yourself.",["check","Don’t interrupt","Hold advice back","Stay on their topic"]]],
+cp:[[2,"What is the best way to show you understood?",["Paraphrase what they said","Tell your own story","Give advice at once","Say “I know”"],0,"Paraphrasing lets the speaker confirm or correct you."],
+[4,"Which is an open question?",["How did that feel?","Were you upset?","Did it work?","Is it fixed?"],0,"Open questions cannot be answered with just yes or no."],
+[5,"A good summary includes:",["Main point, key details and next step","Your opinion","Every word they said","Only the ending"],0,"A summary is short and gives everyone the same picture."]],
+k:{tt:"Have a short conversation with someone. Write a two-sentence summary of what they said, then one open question you could ask next.",rub:["Accurate summary of their words (50%)","Phrased as a paraphrase (20%)","An open question (30%)"],kw:[[/you (said|feel|mean)|so you|sounds like/,"a paraphrase"],[/\b(how|what|why)\b/,"an open question"]]}}
+};
+const SPEC=LES;
+const KS={
+"Knife Skills & Prep":"Pinch the blade near the handle~it gives control and a steady cut|Curl your fingertips into a claw~your knuckles guide the blade and fingers stay safe|Rock the blade with the tip on the board~it makes smooth, even slices|!Cutting on a sliding board~put a damp cloth under the board first",
+"Cooking Grains & Legumes":"Rinse grains and soak dried beans first~it removes dust and helps even cooking|Use the right water ratio and a lid~white rice usually needs about one and a half to two parts water|Simmer gently, then rest covered~steam finishes the cooking evenly|!Eating undercooked kidney beans~boil dried red kidney beans hard for at least ten minutes",
+"Pan Sauces & Emulsions":"Sear the meat, then pour off excess fat~it leaves the tasty browned bits in the pan|Deglaze with stock or wine, scraping the pan~it lifts flavour into the sauce|Reduce, then whisk in cold butter off the heat~it makes the sauce glossy and stops it splitting|!Boiling the sauce after adding butter~keep it just warm so it does not split",
+"Vegetable Roasting & Stir-Frying":"Cut pieces to a similar size~everything cooks at the same speed|Use high heat and dry vegetables~it gives browning instead of steaming|Do not crowd the pan or tray~crowding traps steam and makes food soggy|!Adding wet vegetables to hot oil~dry them first to avoid spitting",
+"Meat & Fish Searing":"Pat the surface dry and season~dry food browns instead of steaming|Preheat the pan until hot, then add oil~it builds a crust quickly|Cook to a safe inside temperature and rest~chicken needs 74 degrees Celsius, and resting keeps the juices in|!Moving the meat too soon~leave it until it releases from the pan on its own",
+"Basic Breads & Doughs":"Mix flour, water, salt and yeast into a shaggy dough~keep salt and yeast apart at first|Knead until smooth and stretchy~it builds the gluten structure|Let it rise until doubled, then bake in a hot oven~it gives a light crumb and a good crust|!Using water that is too hot~use lukewarm water so you do not kill the yeast",
+"Quick Baking":"Measure accurately, ideally by weight~baking depends on exact ratios|Mix wet and dry separately, then combine gently~overmixing makes muffins tough|Preheat the oven and test with a skewer~a clean skewer means it is baked through|!Opening the oven door early~keep the door shut until the last few minutes",
+"Flavor Balancing & Seasoning":"Season in small amounts and taste often~you can add but not remove|Balance salt, acid, sweetness, bitterness and fat~one missing element makes food taste flat|Finish with acid or fresh herbs~it brightens the whole dish|!Adding all the salt at the end~season in layers instead",
+"Homemade Stocks & Soups":"Start with bones or vegetable scraps in cold water~it extracts flavour gradually|Simmer gently and skim the foam~a gentle simmer keeps stock clear|Strain, cool quickly and refrigerate~it stops bacteria growing|!Boiling hard~keep it at a gentle simmer so the stock stays clear",
+"Quick Pickling & Preserving":"Use clean jars and fresh produce~it reduces spoilage risk|Heat vinegar, water, salt and sugar, then pour over~the brine flavours quickly|Cool, seal and refrigerate for at least a day~flavours develop and it stays safe|!Treating quick pickles as shelf-stable~keep them in the fridge and use tested recipes for canning",
+"Coffee & Tea Brewing":"Use fresh beans or leaves and measure them~consistency gives repeatable flavour|Match water temperature to the drink~coffee likes about 93 degrees, green tea is cooler|Time the brew, taste, then adjust~longer is stronger and more bitter|!Using boiling water on green tea~let the water cool a little first",
+"Smoothies & Cold Blends":"Add liquid first, then soft and frozen items~it helps the blades catch everything|Balance fruit, greens, protein and a little fat~it keeps you full for longer|Blend from low to high until smooth~it prevents chunks and air pockets|!Overfilling the blender~fill it below the max line",
+"Meal Prepping & Batch Cooking":"Plan meals and write a shopping list~it avoids waste and last-minute choices|Cook base items like grains and proteins in batches~you can mix and match through the week|Cool food quickly and store it in labelled containers~it stays safe and easy to find|!Leaving cooked food out for hours~refrigerate within two hours",
+"Food Storage & Fridge Organization":"Keep the fridge at 4 degrees Celsius or below~it slows bacteria growth|Store raw meat on the bottom shelf in a container~drips cannot contaminate other food|Label leftovers with dates and use the oldest first~it reduces waste|!Overpacking the fridge~leave gaps so air can circulate",
+"Nutrition Label Literacy":"Check the serving size first~every number on the label is per serving|Look at sugars, sodium, fibre and saturated fat~they show the quality of the food|Scan the ingredients list, which is ordered by weight~the first items are the largest|!Assuming the whole pack is one serving~multiply the numbers if you eat more",
+"Visual Plating & Presentation":"Choose a plate that frames the food~plain plates let colour stand out|Place the main item first, then add sides in odd numbers~odd groupings look natural|Finish with a sauce, herb or crunch for contrast~it adds colour and texture|!Overcrowding the plate~leave empty space so it looks deliberate",
+"Dairy Basics":"Keep milk and cream cold and check the dates~dairy spoils quickly when warm|Warm milk gently and stir~high heat scorches it or makes it curdle|Add lemon juice to hot milk to make simple paneer~acid separates the curds from the whey|!Heating milk too fast~heat it slowly over low heat and stir",
+"Spice Blending & Toasting":"Toast whole spices in a dry pan on medium heat~it releases aroma and oils|Grind them once cooled~fresh ground spices taste much stronger|Mix blends by taste, starting with small amounts~you can adjust before making a big batch|!Burning the spices~if they smoke, start again because they turn bitter",
+"Kitchen Fire & Burn Safety":"For a small pan fire, turn off the heat and slide a lid over it~cutting off air puts it out|Never use water on a grease fire, and if it spreads, leave and call emergency services~your safety comes before the kitchen|Cool a minor burn under running cool water for twenty minutes~it reduces damage and pain|!Putting ice or butter on a burn~cool it with running water, and get medical help for large, deep or facial burns",
+"Web Page Foundations":"Write HTML elements like headings, paragraphs and links~they give the page its structure|Style them with CSS selectors and properties~it controls colour, spacing and layout|Open the file in a browser and refresh after each change~quick feedback helps you learn|!Forgetting to close tags~close every tag you open",
+"No-Code App Building":"Define the problem and who will use the app~clear goals keep it simple|Create your data table, then the screens that show it~data drives every screen|Test with a real person and refine~users find problems you cannot see|!Building every feature at once~start with one core flow",
+"Workflow Automation":"List the repeated steps you do by hand~it shows which tasks are worth automating|Choose a trigger and an action in an automation tool~for example, when a form arrives, add a row|Test with sample data before turning it on~it prevents mistakes and spam|!Automating a process you have not mapped~write the steps down first",
+"Spreadsheet Data Analysis":"Clean the data by removing blanks and duplicates~bad data gives bad answers|Summarise with a pivot table or SUMIF~it shows totals by group|Chart the result and write the finding in one sentence~it turns numbers into insight|!Mixing data types in one column~keep each column consistent",
+"AI Prompt Engineering":"State the task, the audience and the format you want~clear instructions give better answers|Give an example of a good answer~examples guide style and structure|Check the output and refine with specific feedback~iteration improves the result|!Trusting answers without checking~verify facts, especially numbers and sources",
+"Command Line / Terminal Navigation":"Use pwd to see where you are and ls to list files~you always know your location|Move with cd and make folders with mkdir~you navigate quickly without a mouse|Press Tab to autocomplete and the up arrow for history~it saves typing and mistakes|!Running rm on a folder without checking~check the path first, because deleted files cannot be recovered",
+"Version Control Basics":"Run git init to start tracking a project~it creates the repository|Stage changes with git add and save them with git commit and a clear message~each commit is a safe checkpoint|Use branches for experiments and merge when ready~your main work stays safe|!Committing passwords or keys~keep secrets in environment variables, outside your commits",
+"Bot & Webhook Creation":"Understand that a webhook is a web address that receives messages~services call it when events happen|Create the endpoint or use a no-code tool to receive the data~test with a sample message|Keep tokens secret and verify requests~it stops strangers using your bot|!Putting tokens in public code~store them as environment variables",
+"Operating System Power-Use":"Learn shortcuts for copy, paste, switching windows and search~it saves minutes every day|Use search to launch apps and find files~it is faster than clicking through folders|Check the task manager or activity monitor when things slow down~it shows what is using memory|!Ignoring updates~install updates, because they fix security problems",
+"Digital Security & Privacy":"Use a password manager and a long unique password for each account~one leak will not open everything|Turn on two-factor authentication~a stolen password alone is not enough|Check links and senders before clicking~phishing copies trusted names|!Reusing one password everywhere~let a manager remember them for you",
+"File & Cloud Organization":"Create a simple folder structure with clear names~you can find things quickly|Name files with dates and descriptions~sorting works automatically|Back up important files in two places~it protects against loss|!Keeping everything on the desktop~file things into folders as you go",
+"Email Productivity":"Process email at set times, not constantly~it protects your focus|Use folders, labels and filters for repeat messages~your inbox stays small|Write clear subject lines and one request per email~you get faster replies|!Using the inbox as a to-do list~move tasks to a task list",
+"Regular Expressions (Regex)":"Start with literal text and test it~patterns begin simple|Add classes like digit and word, and quantifiers like plus and star~they match varied text|Test in a regex tool with sample text~you see matches immediately|!Writing one giant pattern at once~build it up piece by piece",
+"Interactive Form & Quiz Design":"Write clear questions with one idea each~it avoids confusion|Choose the right answer type, such as choice, scale or text~answers become easy to analyse|Preview and test on a phone before sharing~most people respond on mobile|!Asking for more personal data than needed~collect only what you need",
+"QR Codes & Custom Links":"Pick a destination and tidy or shorten the link~shorter links make cleaner codes|Generate the code with good contrast and a quiet border~scanners read it more easily|Test with several phones before printing~a broken code wastes prints|!Using a temporary link on printed material~use a link you control",
+"Basic Database Concepts":"Think in tables with rows and columns~each row is one record|Give every row a unique ID called a primary key~it links related tables safely|Use a query like SELECT to ask questions of the data~it returns only what you need|!Storing the same data in many places~store each fact once and link to it",
+"API Testing & Usage":"Read the docs for the address, method and keys you need~you send the right request|Try a GET request in a tool like Postman or curl~read the response and status code|Handle errors and rate limits~200 means success and 4xx means your request had a problem|!Sharing your API key in screenshots~treat keys like passwords",
+"Troubleshooting Wi-Fi & Networks":"Check whether one device or all devices are affected~it tells you where the problem is|Restart the router and the device, then move closer~this fixes many temporary faults|Test with a cable or another network, and call the provider if needed~it isolates the cause|!Changing many settings at once~change one thing at a time",
+"Digital Minimalism & Focus Setup":"Remove unneeded apps and turn off most notifications~fewer interruptions|Set specific times for social media and email~use them on purpose|Use do not disturb during deep work~it protects concentration|!Keeping the phone beside you while working~put it in another room",
+"Markdown & Note Formatting":"Use hash signs for headings and dashes for bullet lists~simple symbols give structure|Wrap words in asterisks for bold and italics~it emphasises key points|Add links and code with brackets and backticks~notes stay readable anywhere|!Skipping blank lines between blocks~leave a blank line between blocks",
+"Browser DevTools & Bookmarklets":"Open DevTools with F12 or right-click and Inspect~it shows the page code|Use the Elements and Console tabs to see and test changes~changes are temporary until you edit the source|Remember a bookmarklet is a bookmark that runs a small script~only use code you understand|!Pasting scripts from strangers into the console~only paste code you understand",
+"Smart Home Routines":"List what you want to happen and when~for example, lights on at sunset|Create a routine with a trigger and actions in your hub app~one trigger can run several devices|Test it and add a manual override~you stay in control|!Giving devices more access than needed~review permissions and update firmware",
+"E-Commerce Storefront Setup":"Choose a platform and a clear product niche~focus helps customers|Add products with good photos, honest descriptions and prices~it builds trust|Set up payments, shipping and policies, then place a test order~you find problems before customers do|!Skipping return and privacy policies~add them, because they are often legally required",
+"Short-Form Video Editing":"Hook the viewer in the first two seconds~people scroll fast|Trim dead time and cut on movement~it keeps the pace tight|Add captions and check audio levels~many people watch with sound off|!Using the wrong aspect ratio~use nine by sixteen for vertical platforms",
+"Photo Editing & Color Correction":"Straighten and crop first~composition comes before colour|Adjust exposure, then contrast, then white balance~each fixes a different problem|Make small changes and compare with the original~over-editing looks fake|!Pushing saturation too far~keep saturation modest so skin tones stay natural",
+"Slide & Poster Layout Design":"Give each slide one main idea~clear messages get remembered|Use big readable text and strong contrast~people read from a distance|Align items and leave white space~order looks professional|!Filling slides with paragraphs~use short phrases and visuals",
+"Voice Recording & Audio Cleanup":"Record in a quiet, soft room close to the microphone~it reduces echo and noise|Check levels so peaks stay below clipping~distortion cannot be fixed later|Apply noise reduction lightly and normalise volume~heavy processing sounds robotic|!Recording next to a fan or window~record away from fans and windows",
+"Persuasive Copywriting":"Know who you are writing for and what they want~benefits matter more than features|Write a clear headline with one specific promise~the headline decides if people read on|Finish with one clear call to action~it tells readers what to do next|!Using vague hype~use specific, honest claims",
+"Search Engine Optimization (SEO) Basics":"Choose one clear topic and the words people search for~match search intent|Use the keyword naturally in the title, headings and opening~it helps search engines understand the page|Write useful content and make the page load fast on mobile~quality and speed both matter|!Stuffing keywords~use the keyword naturally",
+"Social Media Content Batching":"Plan themes for the week or month~it gives consistency|Create several posts in one session~it saves time switching tasks|Schedule posts and leave room to reply~engagement matters as much as posting|!Posting identical content on every platform~adapt to each format",
+"UI Wireframing":"Sketch the main screens as simple boxes~focus on layout, not colour|Show the user flow from one screen to the next~it finds missing steps|Test the wireframe with a real person~fix problems before designing visuals|!Adding colour and detail too early~keep wireframes plain",
+"Thumbnail & Cover Design":"Use one clear subject and a few big words~it must read at small size|Pick high-contrast colours and an expressive face or object~it stands out in a feed|Test it small on a phone screen~if it is unclear, simplify|!Cramming in too much text~keep it to three to five words",
+"Storyboarding & Script Outlining":"State the goal and the audience for the video~every scene serves it|Break the story into beginning, middle and end shots and sketch each frame~you see the flow|Write short lines under each frame for sound and action~your script follows the pictures|!Writing long blocks of narration first~show first, then tell",
+"Color Palette Selection":"Start with one main colour and its mood~colour carries emotion|Add a neutral and one accent colour~the sixty, thirty, ten balance works well|Check text contrast for readability~poor contrast excludes many people|!Using too many bright colours~limit your palette",
+"Brand Kit Creation":"Define your purpose, audience and personality words~everything flows from this|Choose a logo, two or three colours and two fonts~it keeps things consistent|Write simple usage rules and save templates~others can follow the brand|!Changing styles on every post~keep one style across every post",
+"Screen Recording & Tutorial Making":"Plan the steps and close unneeded tabs and notifications~it keeps the video clean|Record with clear audio and slow mouse movement~viewers can follow|Trim mistakes and add captions or zoom on key areas~it helps understanding|!Showing private information on screen~check for emails and passwords first",
+"Newsletter Formatting & Delivery":"Write a strong subject line and a short intro~it decides if people open it|Use headings, short paragraphs and one main link or button~it is easy to scan|Send a test email and include an unsubscribe link~it is required and respectful|!Emailing people who did not agree to receive it~only email subscribers who opted in",
+"Basic Motion & Transitions":"Animate only to guide attention~motion should have a purpose|Use ease-in and ease-out rather than constant speed~it feels natural|Keep interface motion short, usually under half a second~fast feels responsive|!Adding motion to everything~animate only what matters",
+"Vector Icon & Shape Editing":"Build icons from simple shapes on a grid~it keeps them consistent|Use anchor points and handles to adjust curves~fewer points give smoother paths|Keep stroke widths and corners the same across a set~icons look like a family|!Exporting only at tiny sizes~keep the original vector file",
+"Podcast Planning & Interviewing":"Define the show idea, audience and episode length~clear focus builds listeners|Prepare open questions and research your guest~better answers follow|Record in a quiet space and edit lightly~good audio matters most|!Interrupting the guest~listen and follow up instead",
+"Digital Portfolio Curation":"Pick your best five to ten pieces~quality beats quantity|For each piece, explain the problem, your role and the result~it shows how you think|Keep it easy to navigate with clear contact details~visitors decide in seconds|!Including work you are not proud of~include only work you are proud of",
+"Copyright & Fair Use Literacy":"Understand that creators own their work automatically~you need permission to reuse it|Use public domain, Creative Commons or licensed material, and give credit~follow the licence terms|Remember fair use is limited and depends on the situation~when unsure, ask or get legal advice|!Assuming anything found online is free to use~check the licence",
+"Hand Sewing & Mending":"Thread a needle, knot the end and use a short thread~long thread tangles|Use a running stitch for seams and a backstitch for strength~each stitch has a job|Make small even stitches and finish with a knot~it keeps the repair neat and secure|!Pulling the thread too tight~pull the thread gently so the fabric lies flat",
+"Sewing Machine Basics":"Thread the machine in the correct order with the presser foot up~wrong threading causes tangles|Test the stitch on scrap fabric~check tension and length first|Guide the fabric gently and keep fingers away from the needle~let the machine pull it|!Sewing over pins~remove pins as you go",
+"Clothing Care & Stain Removal":"Read the care label first~it tells you the safe washing method|Treat stains quickly and blot, never rub~rubbing spreads and sets stains|Wash cool for most stains and check the stain is gone before drying~heat sets stains permanently|!Mixing bleach with other cleaners~never mix cleaning chemicals",
+"Space-Saving Packing & Folding":"Fold or roll clothes into compact shapes~rolls save space and reduce creases|Pack heavy items near the wheels or back and fill gaps with small items~it uses all the space|Use packing cubes or bags and weigh the bag~it stays organised and within limits|!Overstuffing the bag~pack so the zip closes without forcing it",
+"Basic Plumbing Fixes":"Turn off the water supply at the valve first~it prevents flooding|Use the right tool, such as a plunger or adjustable wrench~it avoids damage|Check for leaks after the repair by running water and watching~small leaks grow|!Forcing fittings or mixing drain chemicals~stop and call a plumber for burst pipes or gas smells",
+"Wall Repair & Mounting":"Find studs or use proper anchors~weight needs a solid hold|Fill holes with filler, let it dry, then sand and paint~it makes the wall smooth|Mark level positions with a pencil and a spirit level~pictures hang straight|!Drilling without checking for pipes or cables~use a detector and avoid the risk",
+"Power Drill & Fastener Use":"Wear eye protection and clamp the work~it prevents injury and slipping|Choose the right bit and drill a pilot hole~it stops splitting and stripped screws|Start slowly and keep pressure straight~it gives control|!Wearing loose sleeves or long hair near the drill~tie back and unplug when changing bits",
+"Home Electrical Safety":"Switch off power at the breaker before any work and test it is off~live wires can kill|Never overload sockets or use damaged cords~overloading causes fires|Know when to stop and hire a licensed electrician~wiring faults are not a do-it-yourself job|!Touching electrical items with wet hands~dry your hands first",
+"Caulking & Sealing":"Remove old caulk, then clean and dry the surface~new caulk needs a clean surface|Cut the nozzle small and apply a steady bead~less is easier to control|Smooth with a finger or tool and let it cure~it keeps water out|!Caulking while wet or dirty~clean and dry the surface first",
+"Door & Hardware Maintenance":"Tighten loose hinge screws first~many sticking doors just need this|Lubricate hinges and locks with the right product~it reduces squeaks and wear|Sand or plane sticking edges only if needed~remove tiny amounts at a time|!Using oil in locks~use graphite or lock lubricant because oil attracts dust",
+"HVAC & Appliance Upkeep":"Replace or clean air filters on schedule~dirty filters waste energy|Keep vents clear and clean coils and lint traps~it prevents overheating and fires|Listen for new noises or smells and schedule servicing~early fixes cost less|!Ignoring a gas smell~leave, call the gas provider and do not use switches",
+"Essential Everyday Knots":"Learn the square knot to join two ends~it is simple and flat|Use the bowline to make a fixed loop~it does not slip|Learn the clove hitch to tie to a post~it is quick and adjustable|!Using a knot for safety loads without training~get proper instruction before using a knot for safety loads",
+"Bicycle Maintenance":"Check tyre pressure, brakes and chain before each ride~it prevents failures|Clean and lubricate the chain, wiping off the excess~smooth gears last longer|Learn to fix a puncture with levers, a patch and a pump~you will not get stranded|!Oiling brake surfaces~keep rims and discs clean and dry",
+"Roadside Car Readiness":"Keep a kit with a torch, warning triangle, jump leads, water and first aid~you are ready for common problems|Learn to check tyre pressure, oil and the spare wheel~it prevents breakdowns|If you break down, move to a safe place and switch on the hazard lights~you stay visible and can call for help|!Standing on the traffic side of the car~wait well away from traffic",
+"Houseplant Care & Propagation":"Check light and water needs for each plant~different plants need different care|Water when the top soil is dry and let it drain~overwatering rots roots|Propagate by cutting just below a node and rooting in water or soil~you get free new plants|!Watering on a fixed schedule~check the soil first",
+"Leather & Shoe Care":"Brush off dirt and wipe with a damp cloth~dirt wears leather down|Apply conditioner or polish in thin layers~it keeps leather supple|Let shoes dry naturally away from heat and use shoe trees~they keep their shape|!Drying leather on a radiator~dry it slowly at room temperature",
+"Gift Wrapping":"Measure the paper so it wraps once with a little overlap~it saves paper|Fold edges neatly and use double-sided tape~it hides the tape|Finish with a ribbon, tag or natural touch~it adds a personal feel|!Cutting paper without measuring~cut slightly large, then trim",
+"Furniture Assembly & Leveling":"Lay out all parts and check them against the list~you find missing pieces early|Follow the steps in order and keep screws loose until the end~it lets you adjust alignment|Tighten fully and level the piece with adjusters or shims~it prevents wobble and wear|!Overtightening screws~tighten until snug, then stop",
+"Basic Wood Sanding & Finishing":"Start with coarse sandpaper and move to finer grits~each grit removes the previous scratches|Sand with the grain and wipe off the dust~sanding across the grain leaves marks|Apply finish in thin coats and let it dry between coats~it builds an even surface|!Skipping the dust mask~wear a mask and work in fresh air",
+"Emergency Water & Gas Shutoffs":"Find your main water shutoff and learn to turn it off~it stops a burst pipe fast|Know where the gas shutoff is and how it works~use it only in an emergency|If you smell gas, leave, call the gas emergency number and do not use switches~it avoids sparks|!Relighting gas appliances yourself after a leak~wait for a qualified technician",
+"Pest Prevention & Natural Deterrents":"Seal entry points and store food in sealed containers~pests need food and access|Keep surfaces clean, take out the rubbish and fix leaks~it removes what attracts them|Use traps or natural deterrents, and call a professional for infestations~it is safer than mixing chemicals|!Mixing pest chemicals~read labels and keep them away from children and pets",
+"Window & Screen Repair":"Measure the frame and buy a matching screen kit~the size must be exact|Remove the old spline and mesh and lay the new mesh flat~it keeps the screen smooth|Press in the spline and trim the extra mesh~it gives a tight finish|!Handling broken glass bare-handed~wear gloves and call a glazier for glass",
+"Knife & Tool Rust Removal":"Wear gloves and wipe off loose dirt and oil~it protects your hands|Scrub with a baking soda paste, a vinegar soak or a fine abrasive~it removes light rust|Dry completely and apply a thin coat of oil~it stops rust returning|!Leaving tools wet~store them dry",
+"Composting & Soil Basics":"Balance greens like kitchen scraps with browns like dry leaves~it gives a healthy mix|Keep the pile as damp as a wrung-out sponge and turn it~air helps breakdown|Use finished compost when it is dark and crumbly~it smells earthy|!Adding meat, dairy or oily food~keep them out of the pile",
+"Fire Building & Safety":"Choose a safe, cleared spot away from trees and check local rules~it prevents wildfires|Build from tinder to kindling to larger wood~each stage lights the next|Keep water and a shovel nearby and put the fire fully out~cold to the touch means out|!Leaving a fire unattended~never leave it, and never use fuel to start it",
+"ASL Sign Language Essentials":"Learn the fingerspelling alphabet~you can spell any name or word|Practise common signs like hello, thank you, please and sorry~they are useful every day|Use facial expression and keep signs in your signing space~expression is part of grammar|!Treating ASL as English on the hands~learn from Deaf teachers, because ASL has its own grammar",
+"New Language Core Vocabulary":"Start with the most common one hundred words~they appear in most speech|Learn words in phrases and with their sounds~context helps memory|Review with spaced repetition and speak aloud daily~recall improves with timed review|!Memorising long lists without using them~use new words in sentences",
+"Foreign Script Reading":"Learn the sounds of each character in small groups~start with the most common|Practise reading simple words and signs aloud~it builds speed|Use flashcards and write the characters by hand~writing helps memory|!Relying on romanisation forever~move to the real script early",
+"Name & Face Memory Techniques":"Pay attention when you hear the name and repeat it aloud~you cannot remember what you did not hear|Link the name to a picture or a feature~vivid links stick|Use the name again in conversation and write it down later~repetition fixes it|!Planning what to say instead of listening~focus on the other person",
+"Constructive Feedback Delivery":"Ask permission and choose a private moment~people listen when respected|Describe specific behaviour and its impact, not the person~it is clear and fair|Suggest a next step and ask for their view~it becomes a conversation|!Using always and never~use specific examples",
+"Everyday Conversation & Small Talk":"Start with a simple, friendly opener about the shared situation~it is easy to answer|Ask open questions and listen for details~it gives you something to follow up|Share a little about yourself and end politely~it keeps things balanced|!Asking only yes or no questions~ask open questions",
+"Clear Action-Oriented Writing":"Put the main point or request first~busy readers decide quickly|Use short sentences and plain words~they are easier to understand|End with who does what by when~it makes the action clear|!Burying the request in the middle~lead with the request",
+"Conflict De-escalation":"Stay calm, lower your voice and slow your speech~calm is contagious|Listen, acknowledge feelings and avoid arguing~people calm down when heard|Look for a shared goal and offer choices~it moves from fighting to solving|!Raising your voice or blaming~lower your voice, and step away if you feel unsafe",
+"Boundary Setting & Saying “No”":"Decide your limit before the conversation~clarity makes it easier|Say no clearly and briefly without over-explaining~short answers are firmer|Offer an alternative if you want, and repeat calmly if pushed~it stays consistent and respectful|!Apologising repeatedly~say one polite no, once",
+"Personal Pitching & Introductions":"Say who you are and what you do in one sentence~it is simple and memorable|Add one result or example~it shows value|End with a question or request~it invites a reply|!Reciting your whole CV~keep it to twenty or thirty seconds",
+"Body Language & Presence":"Stand or sit upright with relaxed shoulders~it signals confidence|Make comfortable eye contact and use open hand gestures~it builds trust|Slow your movement and breathing~calm looks confident|!Crossing arms and fidgeting~notice nervous habits and replace them",
+"Filler-Word Elimination":"Record yourself and count your fillers~you cannot fix what you do not notice|Replace fillers with a short silent pause~pauses sound confident|Slow down and plan your first sentence~you use fewer fillers when prepared|!Trying to remove every pause~let silence happen",
+"Everyday Price & Bill Negotiation":"Research prices and know your walk-away point~preparation is your power|Be polite, ask for a better price or discount, then stay quiet~silence invites concessions|Mention loyalty or a competitor offer~it gives them a reason to say yes|!Being rude or bluffing~stay honest and friendly",
+"Sincere Apologies & Repair":"Name what you did without excuses~specific beats vague|Acknowledge the impact on them~it shows you understand|Offer to fix it and change your behaviour~action makes it real|!Saying sorry if you were offended~say sorry for what you did",
+"Storytelling for Anecdotes":"Open with the setting and a character who wants something~it hooks attention|Build to a problem or a surprise~tension keeps people listening|End with a short point or twist~it gives the story meaning|!Adding unnecessary detail~cut anything that does not serve the point",
+"NATO Phonetic Alphabet":"Learn Alfa, Bravo, Charlie and Delta first, then the rest~small groups are easier|Practise spelling your name and a licence plate~use it for real|Speak slowly and clearly, one word per letter~clarity matters on bad lines|!Making up your own words~use the standard words",
+"Group Decision Facilitation":"State the decision, the options and the deadline~everyone knows the goal|Invite each person to speak and write ideas where all can see~quiet voices get heard|Summarise, test for agreement and record who does what~it prevents repeat arguments|!Letting loud voices dominate~go round the group",
+"Vocal Projection & Clarity":"Breathe low into your belly and speak on the out-breath~it gives power without strain|Open your mouth and finish your consonants~clear words carry further|Aim your voice at the back of the room and pause~projection is aim, not shouting|!Straining your throat~stop if it hurts and drink water",
+"Meaningful Thank-You Notes":"Say thank you in the first line~it is clear and warm|Mention something specific they did~it shows you noticed|Say what difference it made to you~it gives it meaning|!Writing a generic template~make it personal",
+"Giving Clear Directions":"Start from where they are now and name a landmark~it gives a reference point|Give steps in order with turns and distances~they are easy to follow|Mention a landmark that tells them they have gone wrong, and repeat the key step~it helps if they get lost|!Giving too many steps at once~chunk them into three or four",
+"Networking & Follow-Ups":"Ask people about their work and listen~it builds real connection|Exchange contact details and note one thing to remember~it helps your follow-up|Message within two days with a specific reference~it keeps the connection alive|!Only reaching out when you need something~offer help first",
+"Digital Tone & Etiquette":"Read your message aloud before sending~you catch harsh tone|Use clear greetings, short paragraphs and polite closings~they are easier to read|Avoid sarcasm and all caps, and pause before replying when angry~text hides tone|!Replying to everyone unnecessarily~check who is on the thread",
+"Interviewing & Questioning":"Research the person or company~good questions come from preparation|Ask open questions and follow up on interesting points~it gets deeper answers|Stay silent after an answer~people add more when given space|!Asking leading questions~ask neutral questions",
+"Cross-Cultural Greeting & Etiquette Basics":"Research greetings, titles and gestures before you meet~customs vary widely|Watch what others do and follow their lead~it is respectful and adaptable|Ask politely if you are unsure and avoid assumptions~curiosity is welcome|!Assuming your habits are universal~check what gestures mean in each culture",
+"Observational Sketching":"Look at the object more than the paper~you draw what you see, not what you think|Start with simple shapes and light lines~they are easy to correct|Compare sizes and angles, then add detail~accuracy comes from comparing|!Starting with small details~block in the big shapes first",
+"Shading & Perspective Basics":"Choose a light direction and shade the opposite side~it creates form|Build gradients with light layers from light to dark~values stay smooth|For perspective, draw a horizon and one or two vanishing points~lines meet there|!Pressing hard from the start~build darks gradually",
+"Watercolor Fundamentals":"Tape good paper down and wet the area you want to paint~paper handles water better|Paint light to dark and let layers dry~colours stay clean|Keep the white of the paper for highlights~you cannot easily paint white back|!Using too much water on thin paper~use proper watercolour paper",
+"Color Mixing & Matching":"Start with a limited palette of the primaries and white~it is simple and flexible|Mix small amounts and add dark colours slowly~dark colours dominate|Test on scrap paper and write down your recipe~you can repeat it|!Mixing too many colours together~mix no more than two or three colours",
+"Hand Lettering & Faux Calligraphy":"Draw guidelines for height and slant~it keeps letters consistent|Write the word in a thin line, then thicken the downstrokes~it creates the calligraphy look|Refine curves and add small flourishes~simple beats busy|!Rushing the letter spacing~space the letters evenly",
+"Sketchnoting & Visual Doodling":"Build a library of simple icons, boxes and arrows~you can draw fast|Capture key ideas in your own words and shapes, not every word~notes stay useful|Use headings, containers and one accent colour~order helps recall|!Trying to make it perfect~aim for clear, not beautiful",
+"Basic Origami & Paper Folding":"Start with square paper and fold on a flat surface~accuracy helps every step|Make crisp creases by pressing with a nail or tool~sharp folds hold their shape|Follow a diagram step by step and learn the simple base first~many models share bases|!Skipping a step~fold in order or later steps will not fit",
+"Guitar or Ukulele Essentials":"Tune the strings with a tuner app~in tune sounds better and trains your ear|Learn three or four simple chords like C, G, A minor and F~they play many songs|Practise strumming slowly with a steady beat and switch chords~smooth changes come with time|!Practising only once a week~practise a little every day",
+"Rhythm & Beat Literacy":"Count a steady beat out loud, one two three four~the beat is your anchor|Clap simple patterns of quarter and eighth notes~you learn how notes divide time|Practise with a metronome and slowly increase the speed~it builds accuracy|!Speeding up when it gets hard~stay with the click",
+"Reading Music Tabs or Sheet Basics":"Learn the staff, clefs and note names~it is the map of the music|For tabs, read lines as strings and numbers as frets~it shows where to press|Practise short phrases slowly and count the rhythm~notes and timing both matter|!Reading ahead without a steady beat~keep the time moving",
+"Crochet Foundations":"Hold the hook and yarn so your hands are relaxed~comfort prevents strain|Make a slip knot, then chains, then single crochet~these are the base stitches|Count your stitches at the end of every row~it keeps the edges straight|!Pulling stitches too tight~keep stitches loose and even",
+"Knitting Foundations":"Cast on loosely with a simple long-tail cast-on~it gives a flexible edge|Learn the knit stitch, then the purl stitch~they combine into patterns|Count stitches each row and fix mistakes early~it is easier than fixing later|!Twisting stitches or dropping them~look at your work often",
+"Macramé & Braiding":"Cut long cords and secure them on a ring or dowel~it gives tension to work against|Learn the square knot and the spiral knot~they form most patterns|Keep tension even and trim neatly at the end~a tidy finish looks professional|!Cutting cords too short~allow about four times the finished length",
+"Bookbinding & Paper Making":"Fold paper into signatures and align the folds~it keeps pages even|Pierce holes and sew with a simple pamphlet or Coptic stitch~it holds the pages|Add covers and press under weight~you get flat, neat books|!Folding against the grain~fold along the grain for smooth pages",
+"Block Printing & Stamp Carving":"Sketch the design and transfer it to the block, remembering it prints in reverse~text must be flipped|Carve away what you do not want to print, with the cutter moving away from your hand~it keeps you safe|Roll a thin layer of ink and press evenly~thin ink gives sharp lines|!Cutting toward your hand~always cut away from your body and fingers",
+"Floral Arranging":"Cut stems at an angle and remove leaves below the water line~it helps water uptake and keeps water clean|Place the larger flowers first, then fillers and greenery~it builds the shape|Turn the vase as you work and use odd numbers~it looks natural|!Using dirty vases~clean water lasts longer",
+"Structured Poetry Writing":"Choose a form such as haiku, limerick or sonnet and learn its rules~structure sparks ideas|Draft freely, then fit it to the form~do not edit while drafting|Read it aloud and cut weak words~sound shows what to improve|!Forcing a rhyme that changes the meaning~rewrite the line",
+"Card & Coin Sleight of Hand":"Choose a simple trick and learn the method slowly~smooth moves come from slow practice|Practise in front of a mirror, then a friend~you see what they see|Use patter and misdirection to guide attention~performance matters as much as method|!Repeating the same trick to the same audience~change it up",
+"Three-Ball Juggling":"Practise with one ball, tossing from hand to hand to eye height~it sets the arc|Add a second ball and throw when the first reaches its peak~you learn the rhythm|Add the third and keep throwing even if you drop one~keep the pattern going|!Looking at your hands~watch the peak of the throws",
+"Foundational Dance Steps":"Find the beat and march in time~rhythm comes first|Learn a basic step and repeat it slowly~repetition builds muscle memory|Add arm movement and speed, and record yourself~you see what to fix|!Locking your knees or holding your breath~stay relaxed and bend your knees",
+"Emergency Life-Saving Response":"Check the area is safe, then check whether the person responds and is breathing normally~your safety comes first|Call emergency services or send someone to call and fetch a defibrillator~help is on its way while you act|If there is no normal breathing, push hard and fast in the centre of the chest, about one hundred to one hundred and twenty times a minute, and use a defibrillator when it arrives~this keeps blood moving|!Waiting or stopping to be sure~start now, and take a certified first-aid course to learn properly",
+"Everyday First Aid":"For a cut, wash your hands, press with a clean cloth and raise the area~pressure stops bleeding|For a minor burn, cool it under running cool water for twenty minutes~it limits the damage|Clean small wounds and cover them, and call for help for serious injuries~know your limits|!Using butter, ice or toothpaste on wounds~leave them off, because they do harm",
+"Paper Map & Compass Navigation":"Orient the map so north on the map points north in reality~now the map matches the land|Take a bearing by pointing the compass at your target and turning the dial~it gives a direction to walk|Follow the bearing and check landmarks as you go~it confirms you are on track|!Holding the compass near metal or a phone~keep it away from metal and phones",
+"Time-Blocking & Task Batching":"List tasks and estimate how long each takes~realistic plans work|Put blocks in your calendar, with important work at your best time of day~it protects attention|Batch similar small tasks and leave buffer time~less switching, more slack|!Planning every minute~leave gaps for surprises",
+"Weekly Reviews & Inbox Clearing":"Collect everything into one list or inbox~it clears your head|Process each item by doing it, scheduling it, delegating it or deleting it~you decide quickly|Review the week and choose next week's top three~it keeps direction|!Reading email without deciding~act on each one once",
+"Mental Math Shortcuts":"Break numbers into parts, like forty-seven plus thirty-eight as forty plus thirty plus seven plus eight~the chunks are easier|To multiply by five, multiply by ten and halve~it is a quick trick|Estimate first by rounding to check the answer~it catches big errors|!Racing without checking~estimate to confirm",
+"Memory Systems":"Turn information into vivid pictures~images stick|Place the pictures along a familiar route, called a memory palace~the order is built in|Review at spaced intervals~recall strengthens with time|!Re-reading instead of recalling~test yourself",
+"Strategic Skimming & Retention":"Preview headings, summaries and questions first~knowing the shape helps|Read with a purpose and note key points in your own words~active reading remembers more|Close the book and recall the main ideas, then review~recall locks it in|!Highlighting everything~mark only the key ideas",
+"Rapid Stress Regulation":"Breathe in for four, hold for four, and out slowly for six~a slow exhale calms the body|Ground yourself by naming five things you see, four you can touch and three you hear~it brings you to the present|Move, stretch or take a short walk~movement releases tension|!Ignoring ongoing distress~if stress is severe or constant, talk to a doctor or counsellor",
+"Body Mechanics & Mobility":"Bend at the hips and knees and keep your back neutral when lifting~it protects your spine|Hold loads close to your body and avoid twisting~it reduces strain|Move and stretch gently often through the day, and stop if you feel sharp pain~sitting still stiffens joints|!Lifting a heavy item alone~ask for help, and see a professional about pain",
+"Situational Awareness & Self-Defense":"Notice your surroundings and exits, and keep your phone away while walking~awareness prevents most trouble|Trust your instincts and move toward people or lit areas~it avoids risk|Use a loud voice and escape rather than fight, and take a certified class for physical techniques~getting away is the goal|!Confronting someone who threatens you~put your safety before property",
+"Personal Cash Flow & Net Worth Tracking":"List all income and all spending for a month~you see where money goes|Group spending into needs, wants and saving~it shows what can change|Add assets and subtract debts to get your net worth, and update it each month~it tracks progress|!Estimating instead of tracking~use actual numbers",
+"Credit, Interest & Tax Basics":"Understand that interest is the cost of borrowing and the reward for saving~compare rates before you borrow|Pay credit card balances in full, or at least above the minimum~it avoids costly interest|Keep records and learn your local tax rules and deadlines~it avoids penalties|!Missing payments~set reminders, and get qualified financial or tax advice for big decisions",
+"Touch Typing":"Place your fingers on the home row, A S D F and J K L semicolon~every key is reached from here|Type without looking and use the correct finger for each key~it builds muscle memory|Practise accuracy first and speed second, for ten minutes daily~speed follows accuracy|!Looking at the keyboard~cover your hands if you need to",
+"Habit Stacking & Evening Resets":"Attach a new habit to one you already do, like stretching after brushing your teeth~it anchors the habit|Start tiny, just two minutes~small is easy to repeat|Do a ten-minute evening reset: clear surfaces, plan tomorrow and set out clothes~mornings feel calm|!Starting with too many habits~add one at a time"
+};
+
+function genV(n){const sc=[["🎯","What you’ll learn","This session introduces “"+n+"”. By the end you will know the basic steps, the mistakes beginners make, and how to practise it effectively.","You will learn the basic steps and how to practise.",["steps","Learn","See","Try","Check"]],["🔁","Practise little and often","Short regular practice beats one long session. Plan a small repeat tomorrow and again later in the week, changing one thing each time.","Practise little and often, changing one thing each time.",["steps","Practise","Review","Adjust","Repeat"]]];return{sc,cp:[[1,"What is the best way to build the skill “"+n+"”?",["Practise a small piece, check the result, repeat","Read about it once, then skip practice","Start with the hardest version and no feedback","Wait until you feel completely ready"],0,"Small practice loops with feedback build real ability."]]}}
+const KK=Object.keys(KS),cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+function stepV(n){const it=KS[n].split("|"),st=it.slice(0,-1).map(x=>x.split("~")),ms=it[it.length-1].slice(1).split("~"),sf=SAFE.has(n),sc=[],cp=[],ix=KK.indexOf(n),oth=(f)=>[29,61,97].map(o=>{const q=KS[KK[(ix+o)%KK.length]].split("|");return f(q)});
+sc.push(["🎬","Welcome",`Hi, welcome back. Today we are learning ${n}. We will go through ${st.length} key steps, one at a time, and then look at the one mistake almost everyone makes. After each step it is your turn to try, so keep your materials close.`,"",["steps",...st.map((_,i)=>"Step "+(i+1)),"Avoid the mistake"]]);
+if(sf)sc.push(["⚠️","Safety first",`Before we start, a word about safety. ${n} involves real risk if it is done wrongly. Learn the basics here, never improvise risky steps, and stop and get qualified help or call emergency services when something is beyond you. This lesson is an introduction and does not replace training or professional advice.`,"Know your limits, and get professional help when a situation is beyond you.",["check","Learn the basics first","Never improvise risky steps","Get qualified help when needed"]]);
+const E=["1️⃣","2️⃣","3️⃣","4️⃣"],stepIdx=[],rt=x=>/^for example/i.test(x)?"For example, "+x.replace(/^for example,\s*/i,""):(tip(x)?"Here is a tip: "+cap(x):"Why does this matter? "+cap(x)),tip=x=>/^(so|for example|keep|test|read|use|only|start|focus|match|follow|let|check|when|if|remember|never|put|write)\b/i.test(x);
+st.forEach((s,i)=>{stepIdx.push(sc.length);sc.push([E[i],"Step "+(i+1),`Let us look at step ${i+1}. ${cap(s[0])}. ${rt(s[1])}. Watch how it fits the picture, then check your result before we move on.`,cap(s[0])+(tip(s[1])?". Tip: ":": ")+s[1]+".",["notes","Step "+(i+1),cap(s[0]),tip(s[1])?"Tip":"Why it matters",cap(s[1])]]);
+sc.push(["🛠️","Your turn: step "+(i+1),`Now it is your turn. Try step ${i+1} yourself: ${s[0]}. There is no rush. Press continue when you have had a go.`,"",["check",cap(s[0])],"try"])});
+const mi=sc.length;sc.push(["🚫","The common mistake",`Here is where people slip up. ${cap(ms[0])}. Here is the fix: ${cap(ms[1])}. Spot this early and it will save you a lot of frustration.`,"Avoid: "+ms[0]+". Instead: "+ms[1]+".",["notes","Common mistake",cap(ms[0]),"Do this instead",cap(ms[1])]]);
+sc.push(["✅","Recap",`Great work. Let us pull it together. ${st.map((s,i)=>`Step ${i+1}: ${s[0]}.`).join(" ")} And remember to avoid this: ${ms[0]}. A little practice each day beats one long session, and your notes are saved when you finish.`,"",["check",...st.map(s=>cap(s[0]))]]);
+const mix=(c,w,ws)=>{const o=ws.slice();o.splice((n.length+ix)%4,0,c);return o};
+const o1=mix(cap(st[0][0]),0,oth(q=>cap(q[0].split("~")[0]))),o2=mix(cap(st[st.length-1][1]),0,oth(q=>{const p=q[q.length-2].split("~");return cap(p[1])})),o3=mix(cap(ms[1]),0,oth(q=>cap(q[q.length-1].split("~")[1])));
+cp.push([stepIdx[0],`Which of these is a step in “${n}”?`,o1,o1.indexOf(cap(st[0][0])),"This is the first step taught in this lesson."]);
+cp.push([stepIdx[st.length-1],`What is the key point for this step: “${cap(st[st.length-1][0])}”?`,o2,o2.indexOf(cap(st[st.length-1][1])),"This is the key point given in the lesson."]);
+cp.push([mi,`What should you do instead of this mistake: “${cap(ms[0])}”?`,o3,o3.indexOf(cap(ms[1])),"The lesson gave this as the better approach."]);
+return{sc,cp}}
+const dur=sc=>sc.map(s=>Math.max(20,s[2].split(/\s+/).length/2.1));
+const takeaways=v=>"<ul>"+v.sc.filter(s=>s[3]).map(s=>"<li>"+esc(s[3])+"</li>").join("")+"</ul>";
+function notesHtml(n,v){const st=v.sc.filter(s=>s[3]),sf=SAFE.has(n);
+return`<h3>Revision notes: ${esc(n)}</h3><p class="small">Written from this lesson. Read the steps in order, then cover the page and test yourself.</p><h4>Overview</h4><p>${esc(v.sc[0][2])}</p><h4>Step by step</h4><ol>${st.map(s=>`<li><b>${esc(s[1])}.</b> ${esc(s[2])}<br><i>Remember:</i> ${esc(s[3])}</li>`).join("")}</ol><h4>Checklist</h4><ul>${st.map(s=>`<li>☐ ${esc(s[3])}</li>`).join("")}</ul><h4>Self-test</h4><ol>${v.cp.map(c=>`<li>${esc(c[1])}<br><b>Answer:</b> ${esc(c[2][c[3]])}. ${esc(c[4])}</li>`).join("")}</ol><h4>Three-day practice plan</h4><ol><li><b>Day 1:</b> Repeat the steps once, slowly, checking each one against these notes.</li><li><b>Day 2:</b> Do it again from memory, then compare with the notes and fix any gaps.</li><li><b>Day 3:</b> Use ${esc(n)} in a real situation and write down one improvement.</li></ol>${sf?`<p><b>⚠ Safety:</b> these notes are an introduction, not training. Never improvise risky steps, and get qualified help or call emergency services when a situation is beyond you.</p>`:""}<p class="small">Made ${esc(new Date().toLocaleDateString())}. Practice notes only, not a certification.</p>`}
+const nbox=h=>`<div class="notes" data-nbox><div class="nbody">${h}</div><div class="row"><button class="btn alt" data-nc="copy" style="width:auto">Copy notes</button><button class="btn alt" data-nc="dl" style="width:auto">Download notes</button></div></div>`;
+const plain=h=>{const d=document.createElement("div");d.innerHTML=h.replace(/<\/(li|p|h3|h4)>/g,"\n").replace(/<li>/g,"• ").replace(/<br>/g,"\n");return d.textContent};
+document.addEventListener("click",e=>{const b=e.target.closest("button[data-nc]");if(!b)return;const box=b.closest("[data-nbox]"),txt=plain(box.querySelector(".nbody").innerHTML);
+if(b.dataset.nc==="copy"){(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Notes copied")).catch(()=>toast("Couldn’t copy here. Select the text and copy it instead."))}
+else{try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download="sprout-notes.txt";document.body.append(a);a.click();a.remove();toast("If nothing downloaded, this hosted page blocks downloads. Use Copy, or deploy the package.")}catch(x){toast("Download isn’t available here. Use Copy.")}}});
+function showNotes(n){const d=$("#dlg"),o=(S.notes||{})[n];if(!o)return;d.innerHTML=nbox(o.h)+`<p><button class="btn alt" id="aX" style="width:auto">Close</button></p>`;d.style.maxWidth="680px";d.style.maxHeight="85vh";d.style.overflow="auto";d.dataset.mode="notes";if(!d.open)d.showModal();d.addEventListener("close",()=>{d.style.maxWidth="";d.style.maxHeight="";d.style.overflow=""},{once:true})}
+function buildSteps(n){const sp=LES[n],v=(S.gen&&S.gen[n])||(sp?{sc:sp.sc,cp:sp.cp}:(KS[n]?stepV(n):genV(n))),tot=dur(v.sc).reduce((a,b)=>a+b,0);
+const intro={t:"Introduction (3 min)",h:`<p>In this session you’ll learn the core of <b>${esc(n)}</b>. You’ll watch an interactive, narrated lesson (about ${Math.max(1,Math.round(tot/60))} min plus your own practice time), answer checkpoints, ${n==="Spreadsheet Formulas & Logic"?"take a short test, ":""}and try a practical task. Detailed revision notes are saved at the end.</p>${SAFE.has(n)?"<p><b>⚠ Safety:</b> this is a safety-related skill. Learn the basics, never experiment with risky steps, and know when to call a professional or emergency services.</p>":""}`};
+const vs={t:"Interactive lesson video",vid:v};
+const rec={t:"Key takeaways",h:`<p>What this lesson taught:</p>${takeaways(v)}`};
+const nh=notesHtml(n,v),nt={t:"Revision notes",h:`<p>Your step-by-step notes for ${esc(n)}. They are saved to your Me tab when you finish.</p>`+nbox(nh),nh,fin:1};
+if(n==="Spreadsheet Formulas & Logic")return[intro,vs,STEPS0[1],STEPS0[2],STEPS0[3],rec,nt];
+const tk=sp&&sp.k?sp.k:{tt:"Describe in a few sentences how you will practise “"+n+"” this week: what you’ll do first, what could go wrong, and how you’ll check your result.",rub:["Names a concrete first step (40%)","Considers what could go wrong (30%)","Says how you’ll check the result (30%)"],kw:[[/first|start|begin/,"a first step"],[/check|test|review/,"a way to check"]]};
+return[intro,vs,{t:"Practical task",task:1,...tk},rec,nt]}
+function openLesson(){const n=S.cs||"Spreadsheet Formulas & Logic";
+if(STEPS.n!==n){STEPS=buildSteps(n);STEPS.n=n;cur=0;ans=null}
+$("#ltag").textContent=n+" · ~30 min session";$("#lh").textContent=n;renderStep()}
+function startLesson(n,tp){S.cs=n;S.topic=tp||null;save();logEv("open","Opened "+(tp?tp+" ("+n+")":n));STEPS.n=null;if(location.hash==="#lesson")openLesson();else location.hash="lesson"}
+
+/* ---------- Audio: narration (speech synthesis) and ambient score (Web Audio) ---------- */
+const TTS={zh:"zh-CN",yue:"zh-HK",pcm:"en-NG",arz:"ar-EG",apc:"ar-SY",apd:"ar-SD",fil:"fil-PH",pnb:"pa-PK",nan:"zh-TW",hak:"zh-TW",wuu:"zh-CN",bho:"hi-IN",or:"or-IN",om:"om-ET"};
+function pickVoice(){if(!window.speechSynthesis)return null;const tag=(TTS[S.lang]||S.lang||"en").toLowerCase(),b=tag.slice(0,2),vs=speechSynthesis.getVoices(),nl=v=>v.lang.toLowerCase().replace("_","-"),
+strict=["arz","apc","apd","pcm","yue","wuu","nan","hak"].includes(S.lang),pool=strict?vs.filter(v=>nl(v).startsWith(tag)):vs.filter(v=>nl(v).startsWith(tag)||nl(v).startsWith(b)),
+rk=v=>(S.vname&&v.name===S.vname?50:0)+(S.nst!=="calm"&&/daniel|david|guy|mark|alex|james|matthew|ryan|eric|christopher|male|fred|aaron|arthur/i.test(v.name)&&!/female/i.test(v.name)?3:0)+(/natural|neural|online|premium|enhanced/i.test(v.name)?4:0)+(/google|samantha|daniel|karen|serena|ava|aria|jenny|libby|moira|tessa/i.test(v.name)?2:0)+(nl(v).startsWith(tag)?1:0);
+return pool.sort((a,b)=>rk(b)-rk(a))[0]||null}
+const speakable=t=>t.replace(/\(\)/g," brackets").replace(/=/g," equals ").replace(/#/g," hash ").replace(/\$/g," dollar ").replace(/\s+/g," ").trim();
+let AC=null,AMB=null,musicOn=true;
+function music(on){try{if(!on){if(AMB){const a=AMB;AMB=null;a.g.gain.linearRampToValueAtTime(0,AC.currentTime+.6);setTimeout(()=>a.o.forEach(o=>{try{o.stop()}catch(e){}}),700)}return}
+if(AMB||!musicOn)return;AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+const g=AC.createGain();g.gain.value=0;g.connect(AC.destination);
+const o=[[110,.02],[164.81,.012],[220,.008],[329.63,.004]].map(f=>{const x=AC.createOscillator(),l=AC.createGain();x.type="sine";x.frequency.value=f[0];l.gain.value=f[1];x.connect(l);l.connect(g);x.start();return x});
+g.gain.linearRampToValueAtTime(1,AC.currentTime+1.5);AMB={o,g}}catch(e){}}
+function sfx(f,d,ty){try{if(!AC||!musicOn)return;const x=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;x.type=ty||"sine";x.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.08,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+(d||.25));x.connect(g);g.connect(AC.destination);x.start();x.stop(t+(d||.25)+.05)}catch(e){}}
+function stopAV(){clearInterval(window.vtm);music(false);if(window.speechSynthesis)speechSynthesis.cancel()}
+
+document.addEventListener("click",e=>{const b=e.target.closest("#vyt");if(!b)return;if(!S.net){toast("Network requests are off. Enable them in Extras → Connections to embed video.");return}const n=S.cs,y=LES[n]&&LES[n].yt,m=y&&y[1].match(/v=([\w-]{11})/);if(!m)return;S.vsrc=S.vsrc||{};S.vsrc[n]="https://www.youtube-nocookie.com/embed/"+m[1];save();mountVideo(STEPS[cur].vid)});
+function mountVideo(v){const el=$("#vp"),n=S.cs||"",src=(S.vsrc||{})[n],q=encodeURIComponent(n+" tutorial for beginners"),yt=LES[n]&&LES[n].yt;
+const links=`<p class="small">${yt?`Recommended video: <a href="${yt[1]}" target="_blank" rel="noopener noreferrer">${esc(yt[0])} ↗</a> <button class="pill" id="vyt">Watch it here</button> · `:""}More on this skill: <a href="https://www.youtube.com/results?search_query=${q}" target="_blank" rel="noopener noreferrer">Search YouTube ↗</a> · <a href="https://commons.wikimedia.org/w/index.php?search=${encodeURIComponent(n)}&ns6=1" target="_blank" rel="noopener noreferrer">Free images ↗</a></p>`;
+stopAV();
+if(src&&S.net){el.innerHTML=`${/^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}$/.test(src)?`<div style="position:relative;padding-top:56.25%"><iframe src="${esc(src)}" title="Lesson video" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin" style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px"></iframe></div>`:`<video controls playsinline preload="metadata" style="width:100%;border-radius:12px;background:#000" src="${esc(src)}"></video>`}<p><button class="pill" id="vx">Back to animated lesson</button></p>${links}`;$("#vx").onclick=()=>{delete S.vsrc[n];save();mountVideo(v)};return}
+const D=dur(v.sc),N=v.sc.length,T=D.reduce((a,b)=>a+b,0),off=D.map((_,k)=>D.slice(0,k).reduce((a,b)=>a+b,0));
+let i=0,t=0,sp=1,play=false,cc=true,wait=false,nar=!!window.speechSynthesis,secs=0,sj=0,tok=0,ww=0,et=0,bnd=false,voice=pickVoice();const done={};
+const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"),gen=S.gen&&S.gen[n];
+const NB=`<aside class="nb" id="nb" aria-label="Your notebook"><h4>YOUR NOTEBOOK</h4><div class="nbg">${esc(n)}</div>${v.sc.map((s,k)=>s[3]?`<div class="nbc" data-k="${k}"><b>${esc(s[1])}</b>${esc(s[3])}</div>`:"").join("")}</aside>`;
+el.innerHTML=`<div class="capl"><div class="vid"><div class="vscene" aria-live="polite"><div class="ve" id="ve"></div><div class="vt" id="vt"></div><div class="vil" id="vil" title="Tap the pieces of the diagram"></div><div class="vc" id="vcap"></div></div><div class="vq" id="vq" hidden></div><div class="vlost" id="vlost" hidden></div><div class="vbar" id="vsk" role="progressbar" aria-label="Video progress"><i id="vf" style="width:0"></i>${D.map((_,k)=>k?`<b style="left:${off[k]/T*100}%"></b>`:"").join("")}</div><div class="vctl"><button class="pill pr" id="vpp">▶ Play</button><span class="small" id="vtime" style="color:#cfd8d2">0:00 / ${fmt(T)}</span><button class="pill" id="vrp">↺ Again</button><button class="pill" id="vsl">🐢 Slower</button><button class="pill" id="vlo">🆘 I’m lost</button><button class="pill" id="vna">🔊 Voice: ${nar?"on":"off"}</button><button class="pill" id="vcc">CC on</button><details class="vmore"><summary class="pill">⚙ More</summary><div class="vctl" style="padding:8px 0 0"><button class="pill" id="vsp">1×</button><button class="pill" id="vst">🎙 Style: ${S.nst==="calm"?"Calm":"Energetic"}</button><select id="vvs" class="pill" aria-label="Narrator voice"></select><button class="pill" id="vmu">🎵 Music: on</button><button class="pill" id="vfs">⛶ Fullscreen</button></div></details></div></div>${NB}</div>${links}<details style="margin-top:8px"><summary class="small">Transcript</summary>${v.sc.map(s=>`<p><b>${esc(s[1])}</b><br>${esc(s[2])}</p>`).join("")}</details>${how(`<p class="small">Each scene lasts the larger of 20 s or words ÷ 2.1. Run time is the sum of scene times.</p><table><tr><th>Scene</th><th>Words</th><th>Seconds</th></tr>${v.sc.map((s,k)=>`<tr><td>${esc(s[1])}</td><td>${s[2].split(/\s+/).length}</td><td>${D[k].toFixed(1)}</td></tr>`).join("")}<tr><th>Total</th><th></th><th>${T.toFixed(1)}</th></tr></table>`)}<details style="margin-top:8px"><summary class="small">Paste an exact YouTube link or a hosted .mp4 link</summary><div class="row" style="margin-top:8px"><input type="url" id="vu" placeholder="https://youtu.be/… or https://…/lesson.mp4" style="flex:1;min-width:180px" aria-label="Video URL"><button class="btn" id="vgo" style="width:auto">Use</button></div></details><div style="margin-top:10px">${gen?'<span class="tag">AI-generated lesson: check facts, especially for safety topics</span>':`<button class="btn alt" data-gl="1" style="width:auto">Generate extended lesson (external model)</button> <span class="small">Optional. Needs an external server (Extras tab) and network requests on. Output is generated text and is not checked.</span>`}</div>`;
+const sents=k=>v.sc[k][2].match(/[^.!?]+[.!?]+["”)]*\s*/g)||[v.sc[k][2]];
+function persist(){S.sec=(S.sec||0)+secs;secs=0;save()}
+function draw(){const s=v.sc[i];$("#ve").textContent=s[0];$("#vt").textContent=s[1];$("#vil").innerHTML=art(s[4]);
+{const sc$=el.querySelector(".vscene"),cx=(SK.find(k=>k.n===n)||{ci:0}).ci,PAL=["#3a1c0e","#0b2a3a","#2e1244","#3a2a0e","#0e3a2a","#3a0e2a","#0e2a3a"];
+sc$.style.background="linear-gradient(160deg,"+PAL[cx]+",#0e1613)";sc$.querySelectorAll(".pt").forEach(x=>x.remove());
+for(let k=0;k<7;k++){const p=document.createElement("span");p.className="pt";p.setAttribute("aria-hidden","true");p.textContent=ICO[cx];p.style.cssText="left:"+(8+k*13)+"%;animation-duration:"+(7+k%4*2)+"s;animation-delay:-"+(k*1.3)+"s";sc$.append(p)}}
+const ss=sents(i),w=ss.map(x=>x.split(/\s+/).length),tw=w.reduce((a,b)=>a+b,0);let c=0;
+$("#vcap").innerHTML=ss.map((x,j)=>{const a=D[i]*c/tw;c+=w[j];return`<span class="rv" data-a="${a.toFixed(1)}">${x.trim().split(/\s+/).map(w=>`<span class="w">${esc(w)}</span>`).join(" ")} </span>`}).join("");
+$("#vcap").style.display=cc?"":"none";$("#vlost").hidden=true;ww=0;et=0;bnd=false;
+el.querySelectorAll(".nbc").forEach(c=>{const k=+c.dataset.k;c.classList.toggle("on",k<=i);c.classList.toggle("now",k===i)});
+{const cn=el.querySelector(".nbc.now"),nb=$("#nb");if(cn&&nb&&nb.scrollHeight>nb.clientHeight)nb.scrollTop+=cn.getBoundingClientRect().top-nb.getBoundingClientRect().top-60}
+upd()}
+function upd(){const rs=el.querySelectorAll(".rv");rs.forEach((x,k)=>{x.classList.toggle("on",t>=+x.dataset.a);const ws=x.querySelectorAll(".w"),a=+x.dataset.a,b=k+1<rs.length?+rs[k+1].dataset.a:D[i];let c;if(t>=D[i]-.01)c=ws.length;else if(speaking())c=k<sj?ws.length:k===sj?Math.min(ws.length,ww):0;else c=Math.max(0,Math.min(ws.length,Math.ceil((t-a)/((b-a)||1)*ws.length)));ws.forEach((w,j)=>w.classList.toggle("hw",j<c))});$("#vf").style.width=((off[i]+t)/T*100)+"%";$("#vtime").textContent=fmt(off[i]+t)+" / "+fmt(T)}
+const speaking=()=>nar&&voice;
+function speakFrom(j){const my=++tok;speechSynthesis.cancel();const spans=el.querySelectorAll(".rv");
+const next=jj=>{if(my!==tok||!play)return;if(jj>=spans.length){setTimeout(()=>{if(my===tok&&play)endScene()},800);return}
+sj=jj;ww=0;et=0;bnd=false;t=+spans[jj].dataset.a;upd();const u=new SpeechSynthesisUtterance(speakable(spans[jj].textContent));u.voice=voice;u.lang=voice.lang;
+u.onboundary=ev=>{if(my!==tok||(ev.name&&ev.name!=="word"))return;bnd=true;const tx=u.text,pre=tx.slice(0,ev.charIndex).trim(),nw=pre?pre.split(/\s+/).length:0,tot=tx.trim().split(/\s+/).length,wc=spans[jj].querySelectorAll(".w").length;ww=Math.min(wc,Math.round((nw+1)*wc/tot));upd()};const hy=S.nst!=="calm";u.rate=Math.min(1.6,(hy?1.1:0.92)*sp);u.pitch=(hy?0.88:1)+((jj%3)-1)*(hy?0.07:0.04)+(/!\s*$/.test(spans[jj].textContent)?0.06:0);
+u.onend=()=>{ww=99;upd();if(my===tok)setTimeout(()=>next(jj+1),S.nst==="calm"?(/[?]\s*$/.test(spans[jj].textContent)?520:420):(/[?]\s*$/.test(spans[jj].textContent)?300:170))};u.onerror=()=>{if(my===tok)setTimeout(()=>next(jj+1),60)};speechSynthesis.speak(u)};next(j)}
+function stop(){play=false;tok++;$("#vpp").textContent="▶ Play";if(window.speechSynthesis)speechSynthesis.cancel();music(false);persist()}
+function go(){if(nar&&!voice){voice=pickVoice();if(!voice){nar=false;$("#vna").textContent="🔊 Voice: off";toast("No "+langName()+" voice found in this browser, so you get captions only.")}}
+play=true;$("#vpp").textContent="⏸ Pause";music(true);if(speaking())speakFrom(sj)}
+function fin(){i=N-1;t=D[i];draw();stop();$("#vcap").style.display="";S.vseen=S.vseen||{};S.vseen[n]=1;save();toast("Video complete: press Next to continue")}
+function nextScene(){i++;t=0;sj=0;if(i>=N){fin();return}draw();sfx(520,.18);if(play&&speaking())speakFrom(0)}
+function showTry(){wait=true;tok++;if(window.speechSynthesis)speechSynthesis.cancel();const q=$("#vq");q.hidden=false;q.dataset.d="";q.innerHTML=`<div class="qtag t2">✎ YOUR TURN <span>NOW</span></div><p>Try it now, then continue. Take as long as you need.</p><button class="btn" id="vtry" style="width:auto">I’ve tried it, continue</button>`;$("#vtry").onclick=()=>{done["t"+i]=1;q.hidden=true;wait=false;nextScene()}}
+function endScene(){const s=v.sc[i];t=D[i];upd();if(s[5]==="try"&&!done["t"+i]){showTry();return}const c=v.cp.find(c=>c[0]===i&&!done[i]);if(c){ask(c);return}nextScene()}
+function ask(c){wait=true;tok++;if(window.speechSynthesis)speechSynthesis.cancel();const q=$("#vq");q.hidden=false;q.dataset.d="";
+q.innerHTML=`<div class="qtag">⚑ QUICK CHECK <span>NOW</span></div><b>${esc(c[1])}</b>`+c[2].map((o,k)=>`<button class="opt" data-k="${k}">${"ABCD"[k]}. ${esc(o)}</button>`).join("")+`<div id="vr"></div>`;
+q.onclick=e=>{const b=e.target.closest(".opt");if(!b||q.dataset.d)return;q.dataset.d="1";const k=+b.dataset.k,ok=k===c[3];
+q.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===c[3])x.classList.add("ok");else if(j===k)x.classList.add("no")});
+ok?sfx(880,.25):sfx(180,.35,"triangle");S.score.push(ok?100:0);logEv("quiz",(ok?"Correct: ":"Missed: ")+c[1]);if(!ok){S.weak=S.weak||{};(S.weak[n]=S.weak[n]||[]).push(c[1])}save();
+$("#vr").innerHTML=`<p><b>${ok?"Correct, nice work.":"Not quite, let’s look at it together."}</b> ${esc(c[4])}</p><button class="btn" id="vcont" style="width:auto">Continue video</button>`;
+$("#vcont").onclick=()=>{done[c[0]]=1;q.hidden=true;wait=false;nextScene()}}}
+window.vtm=setInterval(()=>{if(!document.getElementById("vf"))return;if(!play||wait)return;secs+=0.1;if(speaking()){if(!bnd){et+=0.1*sp;const wc=(el.querySelectorAll(".rv")[sj]||document.body).querySelectorAll(".w").length,nw=Math.min(wc,Math.floor(et*2.3));if(nw!==ww){ww=nw;upd()}}return}t+=0.1*sp;if(t>=D[i])endScene();else upd()},100);
+const fillV=()=>{const sel=$("#vvs");if(!sel||!window.speechSynthesis)return;const b=(TTS[S.lang]||S.lang||"en").toLowerCase().slice(0,2),L=speechSynthesis.getVoices().filter(x=>x.lang.toLowerCase().startsWith(b));sel.innerHTML='<option value="">Auto voice</option>'+L.map(x=>`<option value="${esc(x.name)}" ${S.vname===x.name?"selected":""}>${esc(x.name)}</option>`).join("")};
+const rev=()=>{voice=pickVoice();if(play&&!wait&&speaking())speakFrom(sj)};
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{if(!voice)voice=pickVoice();fillV()};
+fillV();
+$("#vst").onclick=e=>{S.nst=S.nst==="calm"?"hype":"calm";save();e.target.textContent="🎙 Style: "+(S.nst==="calm"?"Calm":"Energetic");rev()};
+$("#vvs").onchange=e=>{S.vname=e.target.value||null;save();rev()};
+$("#vpp").onclick=()=>{if(wait)return;if(i===N-1&&t>=D[i]){i=0;t=0;sj=0;draw()}play?stop():go()};
+$("#vsp").onclick=e=>{sp=sp===1?1.5:sp===1.5?2:sp===2?0.5:1;e.target.textContent=sp+"×";if(play&&speaking()&&!wait)speakFrom(sj)};
+$("#vcc").onclick=e=>{cc=!cc;e.target.textContent=cc?"CC on":"CC off";$("#vcap").style.display=cc?"":"none"};
+$("#vna").onclick=e=>{if(!window.speechSynthesis){toast("Your browser can’t read aloud");return}nar=!nar;if(nar&&!voice)voice=pickVoice();if(nar&&!voice){nar=false;toast("No "+langName()+" voice found in this browser.")}e.target.textContent="🔊 Voice: "+(nar?"on":"off");if(play&&!wait){if(nar)speakFrom(sj);else{tok++;speechSynthesis.cancel()}}};
+$("#vmu").onclick=e=>{musicOn=!musicOn;e.target.textContent="🎵 Music: "+(musicOn?"on":"off");if(play)music(musicOn);if(!musicOn)music(false)};
+$("#vsl").onclick=e=>{sp=sp===.75?1:.75;$("#vsp").textContent=sp+"×";e.target.textContent=sp===.75?"🐢 Normal speed":"🐢 Slower";if(play&&speaking()&&!wait)speakFrom(sj)};
+$("#vlo").onclick=()=>{if(wait)return;const s=v.sc[i],L=$("#vlost");let kp=s[3];for(let k=i;!kp&&k>=0;k--)kp=v.sc[k][3];stop();L.hidden=false;L.innerHTML=`<b>No problem. Here is the idea in one line:</b><p>${esc(kp||(s[2].split(/[.!?]\s/)[0]+"."))}</p><button class="pill pr" id="vlr">Replay slowly</button> <button class="pill" id="vlc">Close</button>`;$("#vlc").onclick=()=>{L.hidden=true};$("#vlr").onclick=()=>{L.hidden=true;sp=.75;$("#vsp").textContent="0.75×";$("#vsl").textContent="🐢 Normal speed";t=0;sj=0;draw();go()}};
+$("#vrp").onclick=()=>{if(wait)return;t=0;sj=0;draw();if(!play)go();else if(speaking())speakFrom(0)};
+$("#vfs").onclick=()=>{const b=el.querySelector(".vid"),f=b.requestFullscreen||b.webkitRequestFullscreen;if(f)f.call(b);else toast("Fullscreen isn’t supported here")};
+$("#vsk").onclick=e=>{if(wait)return;const r=e.currentTarget.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*T;i=0;while(i<N-1&&off[i+1]<=x)i++;t=0;sj=0;draw();if(play&&speaking())speakFrom(0)};
+$("#vgo").onclick=()=>{if(!S.net){toast("Network requests are off. Enable them in Extras → Connections to use a video link.");return}let u=$("#vu").value.trim();const ym=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);if(ym)u="https://www.youtube-nocookie.com/embed/"+ym[1];if(!/^https:\/\/\S+$/.test(u)){toast("Enter an https:// video or YouTube link");return}S.vsrc=S.vsrc||{};S.vsrc[n]=u;save();mountVideo(v)};
+el.querySelector(".vscene").addEventListener("click",e=>{const g=e.target.closest("g.af");if(!g)return;g.classList.remove("pop");void g.getBoundingClientRect();g.classList.add("pop");sfx(660+Math.random()*200,.15)});
+draw()}
+
+async function genLesson(n,btn){if(!connected){toast("Connect your AI server first (AI tab).");return}
+btn.disabled=true;btn.textContent="Writing your lesson… this can take a few minutes";
+try{const r=await fetch(S.server+"/api/chat",{method:"POST",headers:aiH(),body:JSON.stringify({model:S.model||"llama3.2:3b",stream:false,format:"json",options:{num_predict:7000},messages:[{role:"system",content:`You write practical micro-lessons. Reply only with JSON: {"scenes":[{"title":str,"text":str (80 to 110 words, concrete steps and examples),"keypoint":str (max 14 words),"art":[kind,...items]}],"checkpoints":[{"after":int scene index,"q":str,"options":[4 strings],"answer":int 0-3,"explain":str}]}. Write 14 scenes and 5 checkpoints. art kinds: steps (short labels), bars ("Label:number"), grid (rows like "a|b|c", prefix * to highlight a cell), code, cmp ("Title|a|b", exactly 2 items), check. Be accurate and beginner friendly. If the skill involves safety, include clear warnings and when to seek professional help. Write in ${langName()}.`},{role:"user",content:"Skill: "+n+(S.ob&&S.ob.lvl?". Learner level: "+S.ob.lvl:"")}]})});
+const j=JSON.parse((await r.json()).message.content);
+const sc=(j.scenes||[]).filter(x=>x&&x.title&&x.text&&x.keypoint).map(x=>["🌱",String(x.title),String(x.text),String(x.keypoint),Array.isArray(x.art)?x.art.map(String):null]);
+const cp=(j.checkpoints||[]).filter(c=>c&&c.q&&Array.isArray(c.options)&&c.options.length>=2&&c.answer>=0&&c.answer<c.options.length).map(c=>[Math.min(sc.length-1,Math.max(0,+c.after||0)),String(c.q),c.options.map(String),+c.answer,String(c.explain||"")]);
+if(sc.length<6||!cp.length)throw new Error("The model returned an unusable lesson. Try again or use a larger model.");
+S.gen=S.gen||{};S.gen[n]={sc,cp};save();logEv("gen","Generated a full lesson for "+n);STEPS.n=null;openLesson()}
+catch(e){toast(e.message||"Couldn’t generate the lesson");btn.disabled=false;btn.textContent="Generate extended lesson (external model)"}}
+
+
+const CFG=window.SPROUT_CFG||{},REMOTE=!!CFG.supabaseUrl;
+const rules=p=>[p.length>=12,/[A-Z]/.test(p),/[a-z]/.test(p),/\d/.test(p),/[^A-Za-z0-9]/.test(p)];
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const unhex=h=>Uint8Array.from(h.match(/../g).map(x=>parseInt(x,16)));
+async function pbk(p,salt){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]);return hex(await crypto.subtle.deriveBits({name:"PBKDF2",salt,iterations:210000,hash:"SHA-256"},k,256))}
+async function sb(path,body){if(!S.net)throw new Error("Network requests are off. Enable them in Extras → Connections.");const r=await fetch(CFG.supabaseUrl+"/auth/v1/"+path,{method:"POST",headers:{"Content-Type":"application/json",apikey:CFG.anonKey},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.msg||j.error_description||"Request failed");return j}
+async function sbPw(tok,pw){const r=await fetch(CFG.supabaseUrl+"/auth/v1/user",{method:"PUT",headers:{"Content-Type":"application/json",apikey:CFG.anonKey,Authorization:"Bearer "+tok},body:JSON.stringify({password:pw})});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.msg||"Couldn’t set the new password")}}
+function codeBox(kind,em,m,done){
+document.getElementById("cbox")?.remove();
+const rec=kind==="recovery",b=document.createElement("div");b.id="cbox";
+b.innerHTML=`<input class="fld" id="cc" inputmode="numeric" autocomplete="one-time-code" placeholder="Code from your email">${rec?'<input class="fld" id="cp2" type="password" autocomplete="new-password" placeholder="New password (12+ chars, upper, lower, number, symbol)">':""}<button class="btn alt" id="cgo" style="width:auto">${rec?"Reset password":"Verify email"}</button>`;
+m.after(b);
+b.querySelector("#cgo").onclick=async()=>{
+const code=b.querySelector("#cc").value.trim(),pw=rec?b.querySelector("#cp2").value:"";
+if(!/^\d{6,8}$/.test(code)){m.textContent="Enter the numeric code from your email.";return}
+if(rec&&!rules(pw).every(Boolean)){m.textContent="New password doesn’t meet all five rules.";return}
+try{const j=await sb("verify",{type:rec?"recovery":"signup",email:em,token:code});
+if(rec)await sbPw(j.access_token,pw);
+b.remove();toast(rec?"Password updated. Sign in with it.":"Email verified. Sign in.");done&&done()}
+catch(x){m.textContent=x.message}}}
+const setAcct=()=>{const P=(S.profs&&S.profs[S.me])||{};$("#acct").innerHTML=S.me?`<span class="av">${P.avatar?`<img src="${P.avatar}" alt="">`:esc((S.name||S.me)[0].toUpperCase())}</span>${esc(S.username||P.username||S.name||S.me)}`:"Sign in"};
+function acct(mode,msg){if(S.me){profile();return}const d=$("#dlg"),P=S.prof||{},inp='style="width:100%;font:inherit;padding:11px 14px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx)"';let h;
+if(S.me){h=`<h2 style="margin-top:0">Hi, ${esc(S.name||"")}</h2><p class="small">${esc(S.me)} · ${REMOTE?"Supabase account":"device-only demo account"}</p><label>Experience level</label><select id="plv">${["Beginner","Intermediate","Advanced"].map(x=>`<option ${P.level===x?"selected":""}>${x}</option>`).join("")}</select><label><input type="checkbox" id="prm" ${P.remind?"checked":""}> Email me a daily reminder</label><input type="time" id="prt" value="${P.time||"18:00"}" aria-label="Reminder time" ${inp}><p class="small">${REMOTE?"Reminders are sent by the scheduled function if you deployed it.":"Reminder emails need the Supabase backend. Here the choice is only saved on this device."}</p><div class="row"><button class="btn" id="aSave">Save</button><button class="btn alt" id="aOut">Sign out</button><button class="btn alt" id="aX">Close</button></div>`}
+else{const up=mode==="up";h=`<h2 style="margin-top:0">${up?"Create account":"Sign in"}</h2>${up?`<label>Name</label><input type="text" id="an" autocomplete="name" ${inp}>`:""}<label>Email</label><input type="text" id="ae" autocomplete="email" inputmode="email" ${inp}><label>Password</label><input type="password" id="ap" autocomplete="${up?"new-password":"current-password"}" ${inp}>${up?`<p class="small" id="as">Needs 12+ characters with upper, lower, number and symbol.</p>`:""}<p class="small" id="am" role="alert">${msg||""}</p><p class="small">${REMOTE?"":"Demo mode: this account lives only in this browser (password hashed with PBKDF2). Deploy with Supabase for real accounts and email verification."}</p><div class="row"><button class="btn" id="aGo">${up?"Create account":"Sign in"}</button><button class="btn alt" id="aSw">${up?"I have an account":"New here? Sign up"}</button></div><p><button class="pill" id="aFg">Forgot password</button> <button class="pill" id="aX">Close</button></p>`}
+d.innerHTML=h;d.dataset.mode=mode||"in";if(!d.open)d.showModal()}
+$("#acct").onclick=()=>acct("in");
+$("#dlg").addEventListener("input",e=>{if(e.target.id==="ap"&&$("#as"))$("#as").textContent=rules(e.target.value).filter(Boolean).length+"/5 rules met (12+ characters, upper, lower, number, symbol)"});
+$("#dlg").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const id=b.id,d=$("#dlg");
+if(id==="pSave"){const o=PF(),un=$("#pu").value.trim();if(un&&!/^[A-Za-z0-9_.]{3,20}$/.test(un)){toast("Username: 3 to 20 letters, numbers, _ or .");return}S.name=$("#pn").value.trim()||S.name;if(S.users&&S.users[S.me])S.users[S.me].name=S.name;S.profs=S.profs||{};S.profs[S.me]={...o,username:un,level:$("#plv").value,remind:$("#prm").checked,time:$("#prt").value,avatar:avTmp||o.avatar};save();setAcct();if(location.hash==="#path")renderPath();toast("Profile saved");d.close()}
+else if(id==="aX")d.close();
+else if(id==="aSw")acct(d.dataset.mode==="up"?"in":"up");
+else if(id==="aOut"){S.me=null;S.tok=null;S.name=null;OB.done=false;S.ob=OB;save();setAcct();d.close();toast("Signed out");tab="in";showOb("w");ob$.style.display="block"}
+else if(id==="aSave"){S.prof={level:$("#plv").value,remind:$("#prm").checked,time:$("#prt").value};save();toast("Profile saved");d.close()}
+else if(id==="aFg"){const em=$("#ae").value.trim().toLowerCase(),m=$("#am");if(!em){m.textContent="Enter your email first.";return}if(!REMOTE){m.textContent="Password reset needs the Supabase backend. In demo mode, create a new account.";return}try{await sb("recover",{email:em});m.textContent="If that address has an account, we emailed a code. Enter it below.";codeBox("recovery",em,m)}catch(x){m.textContent=x.message}}
+else if(id==="aGo"){const up=d.dataset.mode==="up",em=$("#ae").value.trim().toLowerCase(),pwd=$("#ap").value,m=$("#am"),nm=up?$("#an").value.trim():"";
+if(!/^\S+@\S+\.\S+$/.test(em)){m.textContent="Enter a valid email address.";return}
+if(up&&!nm){m.textContent="Please enter your name.";return}
+if(up&&!rules(pwd).every(Boolean)){m.textContent="Password doesn’t meet all five rules.";return}
+b.disabled=true;
+try{if(REMOTE){if(up){await sb("signup",{email:em,password:pwd,data:{name:nm,lang:S.lang||"en"}});b.disabled=false;m.textContent="We emailed you a code. Enter it below.";codeBox("signup",em,m);return}
+const j=await sb("token?grant_type=password",{email:em,password:pwd});S.me=em;S.tok=j.access_token;S.name=(j.user.user_metadata||{}).name||em}
+else{S.users=S.users||{};if(up){if(S.users[em])throw new Error("That email already has an account here.");const salt=crypto.getRandomValues(new Uint8Array(16));S.users[em]={name:nm,salt:hex(salt),h:await pbk(pwd,salt)};S.name=nm}
+else{const u=S.users[em];if(!u||u.h!==await pbk(pwd,unhex(u.salt)))throw new Error("Email or password is incorrect.");S.name=u.name}S.me=em}
+save();setAcct();b.disabled=false;toast(up?"Account created on this device.":"Signed in");acct("prof")}
+catch(x){b.disabled=false;m.textContent=x.message}}});
+
+async function checkTask(){const s=STEPS[cur],raw=$("#ta").value,t=raw.toLowerCase(),f=$("#fb");logEv("task","Submitted practical task: "+S.cs);
+if(connected){f.textContent="Grading with your AI server…";
+try{const r=await fetch(S.server+"/api/chat",{method:"POST",headers:aiH(),body:JSON.stringify({model:S.model||"llama3.2:3b",stream:false,messages:[{role:"system",content:"You grade learner work against this rubric: "+s.rub.join("; ")+". Reply in "+langName()+" with a score out of 100, what went well, what to improve, and one next step. Say this is practice feedback, not a certification."},{role:"user",content:s.tt+"\n\nAnswer:\n"+raw}]})});
+const j=await r.json();f.textContent="AI feedback (your server): "+j.message.content;return}catch(e){setStatus(false)}}
+const r=(s.kw||[]).map(k=>k[0].test(t)?"✓ Found "+k[1]+" (rule: text matches /"+k[0].source+"/)":"✗ Not found: "+k[1]+" (rule: text must match /"+k[0].source+"/)");
+const wc=t.trim()?t.trim().split(/\s+/).length:0;r.push(wc>25?"✓ Length rule met: "+wc+" words (needs more than 25).":"✗ Length rule not met: "+wc+" words (needs more than 25). Add an explanation.");
+f.innerHTML="Rule check (fixed patterns, no grading model). Each line shows its rule:<br>"+r.join("<br>")}
+const ICO=["🍳","💻","🎨","🧵","🗣️","🎸","🩺"];
+const GOALS=["Learn a new hobby","Get better at my job","Earn from a skill","Feel more confident","I’m just curious"];
+const HELP=["Short daily lessons","Hands-on practice tasks","Feedback on my work","Learning at my own pace","Clear step-by-step guidance"];
+const LVL=["Brand new","I know a little","Fairly experienced"];
+const LOGO=n=>`<svg width="${n}" height="${n}" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#174C3C"/><path d="M8 22l6-6 4 4 7-9" fill="none" stroke="#E9B85B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.5" fill="#A8BBA5"/></svg>`;
+const PF=()=>(S.profs&&S.profs[S.me])||{};
+let OB=S.ob||{lang:S.lang||"en",cats:[],goal:"",help:[],lvl:"",txt:"",done:false},obs="w",tab="up",avTmp="";
+const ob$=$("#ob");
+const langList=q=>LG.filter(l=>l[1].toLowerCase().includes(q.toLowerCase())).map(l=>`<button class="opt ${OB.lang===l[0]?"sel":""}" data-lg="${l[0]}">${esc(l[1])}</button>`).join("")||`<p class="small">No match.</p>`;
+const opt=(on,a,v,t)=>`<button class="opt ${on?"sel":""}" ${a}="${esc(v)}">${esc(t)}</button>`;
+const seg=n=>`<div class="obh"><button class="ic" id="obb" aria-label="Back">‹</button><div class="seg">${[1,2,3,4].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div></div>`;
+const obOK=()=>obs===2?OB.cats.length>0:obs===3?!!(OB.goal&&OB.lvl):true;
+function avatar(f,cb){if(!f||!/^image\//.test(f.type)){toast("Choose an image file");return}const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement("canvas");c.width=c.height=128;const m=Math.min(im.width,im.height);c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,128,128);cb(c.toDataURL("image/jpeg",0.8))};im.onerror=()=>toast("Couldn’t read that image");im.src=r.result};r.readAsDataURL(f)}
+async function authDo(up,em,pwd,nm){
+if(!/^\S+@\S+\.\S+$/.test(em))return"Enter a valid email address.";
+if(up&&!nm)return"Please enter your name.";
+if(up&&!rules(pwd).every(Boolean))return"Password doesn’t meet all five rules.";
+try{if(REMOTE){if(up){await sb("signup",{email:em,password:pwd,data:{name:nm,lang:S.lang||"en"}});return"VERIFY"}
+const j=await sb("token?grant_type=password",{email:em,password:pwd});S.me=em;S.tok=j.access_token;S.name=(j.user.user_metadata||{}).name||em}
+else{S.users=S.users||{};if(up){if(S.users[em])return"That email already has an account here.";const salt=crypto.getRandomValues(new Uint8Array(16));S.users[em]={name:nm,salt:hex(salt),h:await pbk(pwd,salt)};S.name=nm}
+else{const u=S.users[em];if(!u||u.h!==await pbk(pwd,unhex(u.salt)))return"Email or password is incorrect.";S.name=u.name}S.me=em}}
+catch(x){return x.message}
+save();setAcct();return""}
+function showOb(st){obs=st;let h="";
+if(st==="w")h=`<div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;color:var(--pri)">${LOGO(34)}Sprout</div><div class="hero2"><div><h1>Skill lessons, 30 minutes each.</h1><p class="small" style="font-size:18px">Fixed lessons and visible rules. Works offline. Data stays on this device.</p><p><button class="btn" id="obgo" style="width:100%;max-width:340px;min-height:56px;font-size:18px">Start</button></p><p class="small">Have an account? <button class="lnk" id="oblog">Log in</button></p></div><div class="art" aria-hidden="true">${LOGO(170)}<span style="top:6%;left:12%">🍳</span><span style="top:10%;right:10%;animation-delay:.4s">💻</span><span style="top:46%;left:0;animation-delay:.8s">🎨</span><span style="top:50%;right:2%;animation-delay:1.2s">🎸</span><span style="bottom:6%;left:20%;animation-delay:1.6s">🗣️</span><span style="bottom:8%;right:22%;animation-delay:2s">🧵</span></div></div>`;
+else if(st===1)h=`${seg(1)}<h2>Which language should we teach in?</h2><input class="fld" type="search" id="lq" placeholder="Search 50 languages…" aria-label="Search languages"><div class="opts" id="ll">${langList("")}</div><p class="small">Menus are stored for Spanish, French, Swahili and Modern Standard Arabic. Other languages need Chrome’s on-device translator, or a translation server enabled under Extras → Connections.</p><button class="btn obn" id="obn">Continue</button>`;
+else if(st===2)h=`${seg(2)}<h2>What do you want to learn?</h2><p class="small">Pick one or more areas. We’ll grow a path for each.</p><div class="opts">${C.map((c,i)=>`<button class="opt ${OB.cats.includes(i)?"sel":""}" data-ct="${i}">${ICO[i]} <b>${esc(c[0])}</b><br><span class="small">${c[1].split("|").length} skills</span></button>`).join("")}</div><button class="btn obn" id="obn">Continue</button>`;
+else if(st===3)h=`${seg(3)}<h2>What are you hoping to get from Sprout?</h2><p class="small">Stored on this device. Used to label your path and, only if you enable an external server, in its prompt. Change at any time.</p><b>My main goal</b><div class="opts">${GOALS.map(g=>opt(OB.goal===g,"data-go",g,g)).join("")}</div><b>What would help me most</b><div class="opts">${HELP.map(g=>opt(OB.help.includes(g),"data-hp",g,g)).join("")}</div><b>My experience</b><div class="opts">${LVL.map(g=>opt(OB.lvl===g,"data-lv",g,g)).join("")}</div><textarea id="otx" placeholder="Anything else we should know? (optional)" aria-label="Anything else">${esc(OB.txt||"")}</textarea><p><button class="lnk" id="obsk">Skip for now</button></p><button class="btn obn" id="obn">Continue</button>`;
+else if(st===4){const up=tab==="up";h=`${seg(4)}<span class="tag">Last step</span><h2>${up?"Create local account":"Sign in"}</h2><div class="tabs"><button data-tab="up" class="${up?"on":""}">Create account</button><button data-tab="in" class="${up?"":"on"}">Sign in</button></div>${up?`<div class="row"><span class="av" id="oav">${avTmp?`<img src="${avTmp}" alt="">`:"🙂"}</span><label class="pill" style="cursor:pointer">Add profile photo (optional)<input type="file" id="opic" accept="image/*" hidden></label></div><input class="fld" id="on" placeholder="Your name" autocomplete="name"><input class="fld" id="ou" placeholder="Username" autocomplete="username">`:""}<input class="fld" id="oe" placeholder="Email" autocomplete="email" inputmode="email"><input class="fld" id="op" type="password" placeholder="Password" autocomplete="${up?"new-password":"current-password"}">${up?`<p class="small" id="os">Needs 12+ characters with upper, lower, number and symbol.</p>`:""}<p class="small" id="om" role="alert"></p><p class="small">${REMOTE?"<button class='lnk' id='obfg'>Forgot password?</button>":"Demo mode: this account stays in this browser. Deploy with Supabase for real accounts and email verification."}</p><button class="btn obn" id="obsub">${up?"Create account":"Sign in"}</button>`}
+else h=`<div style="flex:1;display:grid;place-items:center;text-align:center;padding-top:40px"><div>${LOGO(150)}<h2 style="font-size:32px;margin-top:28px">Account ready.</h2><p class="small">Next: path for ${esc(C[OB.cats[0]||0][0])}.</p></div></div><button class="btn obn" id="obbuild">Open path</button>`;
+ob$.innerHTML=`<div class="obw ${st==="w"?"wide":""}">${h}</div>`;ob$.scrollTop=0;const n=$("#obn");if(n)n.disabled=!obOK()}
+function finishOb(){if(!OB.cats.length)OB.cats=[0];OB.done=true;S.ob=OB;S.pc=OB.cats[0];save();ob$.style.display="none";if(location.hash==="#path")renderPath();else location.hash="path"}
+function initOb(){if(S.ob&&S.ob.done&&S.me){ob$.style.display="none"}else{if(S.ob)OB=S.ob;OB.done=false;showOb("w");ob$.style.display="block"}}
+ob$.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,id=b.id;
+const only=()=>b.parentElement.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel",x===b));
+const tog=(arr,v)=>{const k=arr.indexOf(v);k<0?arr.push(v):arr.splice(k,1);b.classList.toggle("sel")};
+const chk=()=>{$("#obn").disabled=!obOK()};
+if(id==="obgo"){tab="up";showOb(1)}
+else if(id==="oblog"){tab="in";showOb(4)}
+else if(id==="obb"){obs===1||obs===4&&tab==="in"?showOb("w"):showOb(obs-1)}
+else if(id==="obn"){S.ob=OB;save();showOb(obs+1)}
+else if(id==="obsk"){showOb(4)}
+else if(d.lg){OB.lang=d.lg;S.lang=d.lg;save();only();renderLang(true)}
+else if(d.ct!==undefined){tog(OB.cats,+d.ct);save();chk()}
+else if(d.go){OB.goal=d.go;only();chk()}
+else if(d.hp){tog(OB.help,d.hp)}
+else if(d.lv){OB.lvl=d.lv;only();chk()}
+else if(d.tab){tab=d.tab;showOb(4)}
+else if(id==="obfg"){const em=($("#oe")||{value:""}).value.trim().toLowerCase();if(!em){$("#om").textContent="Enter your email first.";return}try{await sb("recover",{email:em});$("#om").textContent="If that address has an account, we emailed a code. Enter it below.";codeBox("recovery",em,$("#om"),()=>{tab="in";showOb(4)})}catch(x){$("#om").textContent=x.message}}
+else if(id==="obsub"){const up=tab==="up",m=$("#om"),em=$("#oe").value.trim().toLowerCase(),pwd=$("#op").value,nm=up?$("#on").value.trim():"",un=up?$("#ou").value.trim():"";
+if(up&&!/^[A-Za-z0-9_.]{3,20}$/.test(un)){m.textContent="Pick a username of 3 to 20 letters, numbers, _ or .";return}
+b.disabled=true;const r=await authDo(up,em,pwd,nm);b.disabled=false;
+if(r==="VERIFY"){m.textContent="We emailed you a code. Enter it below.";codeBox("signup",em,m,()=>{tab="in";showOb(4)});return}
+if(r){m.textContent=r;return}
+S.profs=S.profs||{};const o=S.profs[S.me]||{};S.profs[S.me]=up?{...o,username:un,avatar:avTmp,level:OB.lvl==="Fairly experienced"?"Intermediate":"Beginner"}:o;save();
+if(up)showOb("in");else finishOb()}
+else if(id==="obbuild")finishOb()});
+ob$.addEventListener("input",e=>{const i=e.target.id;if(i==="lq")$("#ll").innerHTML=langList(e.target.value);else if(i==="otx"){OB.txt=e.target.value;S.ob=OB;save()}else if(i==="op"&&$("#os"))$("#os").textContent=rules(e.target.value).filter(Boolean).length+"/5 rules met (12+ characters, upper, lower, number, symbol)"});
+ob$.addEventListener("change",e=>{if(e.target.id==="opic")avatar(e.target.files[0],u=>{avTmp=u;$("#oav").innerHTML=`<img src="${u}" alt="">`})});
+
+function profile(){const d=$("#dlg"),P=PF();avTmp="";
+d.innerHTML=`<h2 style="margin-top:0">Your profile</h2><div class="row"><span class="av" id="pav">${P.avatar?`<img src="${P.avatar}" alt="">`:esc((S.name||"?")[0].toUpperCase())}</span><label class="pill" style="cursor:pointer;margin:0">Change photo<input type="file" id="ppic" accept="image/*" hidden></label></div><label>Display name</label><input class="fld" id="pn" value="${esc(S.name||"")}"><label>Username</label><input class="fld" id="pu" value="${esc(P.username||"")}"><p class="small">${esc(S.me)} · ${REMOTE?"Supabase account":"device-only demo account"}</p><label>Experience level</label><select id="plv">${["Beginner","Intermediate","Advanced"].map(x=>`<option ${P.level===x?"selected":""}>${x}</option>`).join("")}</select><label><input type="checkbox" id="prm" ${P.remind?"checked":""}> Email me a daily reminder</label><input type="time" class="fld" id="prt" value="${P.time||"18:00"}" aria-label="Reminder time"><p class="small">${REMOTE?"Reminders are sent by the scheduled function if you deployed it.":"Reminder emails need the Supabase backend. Here the choice is only saved on this device."}</p><div class="row"><button class="btn" id="pSave">Save</button><button class="btn alt" id="aOut">Sign out</button><button class="btn alt" id="aX">Close</button></div>`;
+d.dataset.mode="prof";if(!d.open)d.showModal()}
+$("#dlg").addEventListener("change",e=>{if(e.target.id==="ppic")avatar(e.target.files[0],u=>{avTmp=u;$("#pav").innerHTML=`<img src="${u}" alt="">`})});
+
+const SUBX={
+"Spreadsheet Formulas & Logic":[["Foundations",["Cells, rows and columns","Entering data","Cell references"]],["Core formulas",["SUM and ranges","AVERAGE, MIN and MAX","IF logic"]],["Apply it",["SUMIF","A simple chart","Conditional formatting"]]],
+"Python Scripting Basics":[["Output and variables",["print()","Variables","Comments"]],["Input and text",["input()","Joining strings","f-strings"]],["Decisions",["if and else","Comparisons","A small greeter program"]]],
+"Egg Mastery":[["Heat and timing",["Pan heat","Boiling times","Doneness cues"]],["Techniques",["Scrambled","Fried","Poached"]],["Safety and storage",["Hot-pan and hot-water safety","Safe egg handling","Storage"]]],
+"Smartphone Photography Composition":[["Composition",["Rule of thirds","Leading lines","Framing"]],["Light",["Soft vs hard light","Golden hour","Avoiding glare"]],["Polish",["A clean background","Straightening the horizon","A quick edit"]]],
+"Active Listening & Summarizing":[["Attention",["Being present","Body language","Not interrupting"]],["Understanding",["Paraphrasing","Reflecting feelings","Clarifying questions"]],["Practice",["Open questions","Summarizing back","A practice conversation"]]]};
+function subs(n){if(SUBX[n])return SUBX[n];const sf=SAFE.has(n);return[["Foundations",["What “"+n+"” is and why it matters","Tools and set-up",sf?"Safety limits and when to get help":"Common mistakes"]],["Core techniques",["The first technique","Doing it step by step","Fixing a mistake"]],["Guided practice",["Practice task 1","Practice task 2","Checking your own work"]],["Apply it",["A small real-world project","Explaining it to someone else","What to learn next"]]]}
+const subTot=n=>subs(n).reduce((a,x)=>a+x[1].length,0);
+const selCount=n=>Object.keys(S.sel||{}).filter(k=>k.startsWith(n+"|")).length;
+function renderPath(){const cs=S.ob&&S.ob.cats&&S.ob.cats.length?S.ob.cats:[0],ci=cs.includes(S.pc)?S.pc:cs[0];S.pc=ci;
+const sk=SK.filter(s=>s.ci===ci),sp=S.sp||{},done=sk.filter(s=>sp[s.n]).length,nx=sk.find(s=>!sp[s.n])||sk[0],per=Math.ceil(sk.length/4),L=["Seed","Sprout","Grow","Bloom"],o=S.ob||{};
+let h=cs.length>1?`<div class="chips">${cs.map(i=>`<button class="chip ${i===ci?"on":""}" data-pc="${i}">${ICO[i]} ${esc(C[i][0].split(",")[0].split(" &")[0])}</button>`).join("")}</div>`:"";
+h+=`<div class="card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="font-size:56px">${ICO[ci]}</div><div style="flex:1;min-width:210px"><div class="small">SPROUT PATH · ${esc(C[ci][0].toUpperCase())}</div><h1 style="margin:4px 0;font-size:26px">Your growth path${S.name?", "+esc(S.name):""}</h1><div class="row"><div class="bar" style="flex:1"><i style="width:${done/sk.length*100}%"></i></div><b class="small">${done}/${sk.length}</b></div>${how(`<p class="small">Progress = completed skills ÷ skills in this category = ${done} ÷ ${sk.length} = ${Math.round(done/sk.length*100)}%. A skill counts as completed when Finish lesson is pressed on its last step.</p>`)}${o.goal?`<p class="small" style="margin:6px 0 0">Built for: ${esc(o.goal)}${o.lvl?" · "+esc(o.lvl):""}</p>`:""}</div><button class="btn" data-d="${esc(nx.n)}">Continue · ${esc(nx.n)}</button></div>`;
+for(let lv=0;lv<4;lv++){const it=sk.slice(lv*per,(lv+1)*per);if(!it.length)continue;
+h+=`<div class="lvl"><small>LEVEL ${lv+1}</small><b>${L[lv]}</b></div>`+it.map((s,i)=>`<button class="node ${sp[s.n]?"done":s===nx?"next":""}" data-d="${esc(s.n)}" style="padding-left:${[0,10,20,10][i%4]}%"><i>${sp[s.n]?"✓":s===nx?"🌿":"🌱"}</i><span>${esc(s.n)}<br><span class="small">${selCount(s.n)}/${subTot(s.n)} topics chosen</span></span></button>`).join("")}
+$("#v-path").innerHTML=h;save()}
+function renderSkill(){const k=SK.find(s=>s.n===S.ds)||SK[0],ss=subs(k.n);
+$("#v-skill").innerHTML=`<button class="pill" data-bk="path">‹ Back to path</button><div class="card" style="margin-top:12px;display:flex;gap:16px;align-items:center;flex-wrap:wrap"><div style="font-size:48px">${ICO[k.ci]}</div><div style="flex:1;min-width:200px"><div class="small">${esc(C[k.ci][0])}</div><h1 style="margin:2px 0">${esc(k.n)}</h1><p class="small" style="margin:0"><span id="selc">${selCount(k.n)}</span> of ${subTot(k.n)} topics chosen · ${SPEC[k.n]?"full lesson":"generic lesson"}</p></div><div class="row"><button class="btn" data-l="${esc(k.n)}">Start lesson</button><button class="btn alt" id="selall">Select all</button></div></div>${SAFE.has(k.n)?"<p class='small'>⚠ Safety-related skill: topics here are an outline. Never practise risky steps alone, and know when to call a professional or emergency services.</p>":""}`+ss.map((s,i)=>`<h3 style="margin:22px 0 6px">${i+1}. ${esc(s[0])}</h3><div class="card">${s[1].map(t=>`<label class="chk"><input type="checkbox" data-ss="${esc(k.n+"|"+t)}" ${(S.sel||{})[k.n+"|"+t]?"checked":""}> ${esc(t)}</label>`).join("")}</div>`).join("")}
+document.addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.ss;if(!k)return;S.sel=S.sel||{};if(e.target.checked)S.sel[k]=1;else delete S.sel[k];save();const c=$("#selc");if(c)c.textContent=selCount(k.split("|")[0])});
+let STEPS=STEPS0,cur=0,ans=null;
+function renderStep(){
+const s=STEPS[cur];$("#lp").style.width=(cur/(STEPS.length-1)*100)+"%";
+let h=`<h3>${s.t}</h3>`;
+if(s.h)h+=s.h;if(s.vid)h+='<div id="vp"></div>';
+if(s.q){h+=`<p>${s.q}</p>`+s.o.map((o,i)=>`<button class="opt ${ans!==null?(i===s.a?"ok":i===ans?"no":""):""}" data-o="${i}" ${ans!==null?"disabled":""}>${"ABCD"[i]}. ${o}</button>`).join("");
+if(ans!==null)h+=`<p><b>${ans===s.a?"Correct.":"Incorrect."}</b> ${s.e}</p>`}
+if(s.task)h+=`<p>${s.tt}</p><p class="small">Rubric</p><ul class="rub">${s.rub.map(r=>"<li>"+r+"</li>").join("")}</ul><textarea id="ta" aria-label="Your answer" placeholder="Write your formulas and explanation…"></textarea><p class="small" id="fb"></p><button class="btn alt" id="chk">Check my answer</button>`;
+h+=`<div class="row" style="margin-top:14px">${cur>0?`<button class="btn alt" id="prev">Back</button>`:""}${s.fin?`<button class="btn" id="fin">Finish lesson</button>`:`<button class="btn" id="next" ${s.q&&ans===null?"disabled":""}>Next</button>`}</div>`;
+$("#step").innerHTML=h;stopAV();if(s.vid)mountVideo(s.vid)}
+function checkTaskOld(){
+const t=$("#ta").value.toLowerCase(),r=[];
+r.push(/sum\s*\(/.test(t)?"✓ You used SUM.":"✗ I didn’t spot a SUM formula.");
+r.push(/if\s*\(/.test(t)?"✓ You used IF.":"✗ I didn’t spot an IF formula.");
+r.push(t.split(/\s+/).length>25?"✓ You added an explanation.":"✗ Add a sentence explaining what each formula returns.");
+$("#fb").innerHTML="Keyword check (a simple local rule, not AI grading):<br>"+r.join("<br>")}
+
+function stats(){
+const sc=S.score.length?Math.round(S.score.reduce((a,b)=>a+b,0)/S.score.length):0;
+$("#stats").innerHTML=[["Lessons completed",S.done],["Avg checkpoint score",sc+"%"],["Skills saved",S.saved.length]].map(x=>`<div class="card"><div class="small">${x[0]}</div><div style="font-size:28px;font-weight:800">${x[1]}</div></div>`).join("");
+{const n=S.score.length,sm=S.score.reduce((a,b)=>a+b,0);$("#stats").insertAdjacentHTML("beforeend",`<div style="grid-column:1/-1">${how(`<table><tr><th>Value</th><th>Rule</th><th>Inputs</th></tr><tr><td>Lessons completed</td><td>Count of Finish lesson presses</td><td>${S.done}</td></tr><tr><td>Avg checkpoint score</td><td>Each answer scores 100 if correct, 0 if not. Average = sum ÷ answers, rounded</td><td>${sm} ÷ ${n} = ${sc}%</td></tr><tr><td>Skills saved</td><td>Length of the saved list</td><td>${S.saved.length}</td></tr></table>`)}</div>`)}
+$("#saved").textContent=S.saved.length?S.saved.join(" · "):"Nothing saved yet. Save skills from the library.";
+const R={"Spreadsheet Formulas & Logic":["Spreadsheet Data Analysis","Personal Cash Flow & Net Worth Tracking","Python Scripting Basics"],"Python Scripting Basics":["Spreadsheet Formulas & Logic","Command Line / Terminal Navigation"],"Smartphone Photography Composition":["Photo Editing & Color Correction","Short-Form Video Editing"],"Active Listening & Summarizing":["Storytelling for Anecdotes","Vocal Projection & Clarity","Personal Pitching & Introductions"]};
+$("#recwhy").innerHTML=how(`<p class="small">Rule 1: for each saved skill listed below, add its follow-on skills that are not already saved. Rule 2: if at least one lesson is completed, add the follow-ons of Spreadsheet Formulas &amp; Logic. The table is fixed in the app and is not changed by your activity.</p><table><tr><th>Skill</th><th>Follow-ons</th></tr>${Object.keys(R).map(k=>`<tr><td>${esc(k)}</td><td>${R[k].map(esc).join("; ")}</td></tr>`).join("")}</table>`);
+let rec=[];S.saved.forEach(n=>(R[n]||[]).forEach(r=>{if(!S.saved.includes(r)&&!rec.some(x=>x[0]===r))rec.push([r,n])}));
+if(S.done)(R["Spreadsheet Formulas & Logic"]).forEach(r=>{if(!S.saved.includes(r)&&!rec.some(x=>x[0]===r))rec.push([r,"Spreadsheet Formulas & Logic"])});
+$("#recs").innerHTML=rec.length?rec.map(r=>`<div class="card"><h3>${r[0]}</h3><p class="small">Why: it’s a hand-picked follow-on to ${r[1]} (rule-based, not learned from data).</p></div>`).join(""):`<p class="small">Save a skill or finish the lesson to see rule-based suggestions.</p>`}
+
+const V=["home","library","lesson","progress","ai","path","skill","me"];
+function route(){let v=location.hash.slice(1);if(!V.includes(v))v=S.ob&&S.ob.done?"path":"home";
+V.forEach(x=>{$("#v-"+x).classList.toggle("on",x===v)});
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+if(v==="library"){renderChips();renderSkills()}if(v==="lesson")openLesson();if(v==="progress")stats();if(v==="path")renderPath();if(v==="skill")renderSkill();if(v==="me")renderMe();if(v!=="lesson")stopAV();window.scrollTo(0,0)}
+addEventListener("hashchange",route);
+
+document.addEventListener("click",e=>{
+const t=e.target.closest("button");if(!t)return;
+if(t.dataset.c!==undefined){cat=+t.dataset.c;if(location.hash!=="#library")location.hash="library";else{renderChips();renderSkills()}}
+else if(t.dataset.s){const n=t.dataset.s,i=S.saved.indexOf(n);i<0?S.saved.push(n):S.saved.splice(i,1);save();renderSkills();toast(i<0?"Saved to My Skills":"Removed")}
+else if(t.dataset.o!==undefined){ans=+t.dataset.o;const s=STEPS[cur];S.score.push(ans===s.a?100:0);save();renderStep()}
+else if(t.dataset.l){startLesson(t.dataset.l)}
+else if(t.dataset.d){S.ds=t.dataset.d;save();if(location.hash==="#skill")renderSkill();else location.hash="skill"}
+else if(t.dataset.pc!==undefined){S.pc=+t.dataset.pc;renderPath()}
+else if(t.dataset.bk){location.hash=t.dataset.bk}
+else if(t.id==="selall"){S.sel=S.sel||{};subs(S.ds).forEach(x=>x[1].forEach(i=>S.sel[S.ds+"|"+i]=1));save();renderSkill()}
+else if(t.id==="next"){cur++;ans=null;renderStep()}
+else if(t.id==="prev"){cur--;ans=null;renderStep()}
+else if(t.id==="chk"){checkTask()}
+else if(t.id==="fin"){S.done++;(S.sp=S.sp||{})[S.cs]=1;logEv("done","Completed: "+S.cs);if(STEPS[cur]&&STEPS[cur].nh){(S.notes=S.notes||{})[S.cs]={h:STEPS[cur].nh,t:Date.now()};logEv("notes","Saved revision notes: "+S.cs)}save();cur=0;ans=null;toast("Lesson recorded.");location.hash="path"}
+else if(t.id==="reset"){if(confirm("Delete all progress stored on this device?")){S={saved:[],done:0,score:[],theme:S.theme,server:null};save();stats();toast("Local data cleared")}}
+});
+$("#q").addEventListener("input",renderSkills);
+
+function setTheme(m){S.theme=m;if(m)document.documentElement.dataset.theme=m;save()}
+$("#theme").onclick=()=>{const dark=document.documentElement.dataset.theme?document.documentElement.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches;setTheme(dark?"light":"dark")};
+if(S.theme)document.documentElement.dataset.theme=S.theme;
+
+// Tutor (demo mode)
+let connected=false;
+$("#fab").onclick=()=>$("#panel").classList.toggle("open");
+function add(c,t){const d=document.createElement("div");d.className="m "+c;d.textContent=t;$("#msgs").append(d);$("#msgs").scrollTop=1e9}
+function demo(q){const T=q.toLowerCase().split(/[^a-z0-9$=()]+/).filter(w=>w.length>=3);if(!T.length)return"No terms. Enter at least one word of 3 or more characters.";
+const P=[];Object.keys(LES).forEach(n=>LES[n].sc.forEach(s=>P.push([n,s[1],s[3]||s[2]])));
+Object.keys(KS).forEach(n=>KS[n].split("|").forEach(x=>{const a=x.replace(/^!/,"").split("~");P.push([n,a[0],a[1]||""])}));
+const R=P.map((p,i)=>{const h=(p[0]+" "+p[1]+" "+p[2]).toLowerCase();return{p,i,m:T.filter(w=>h.includes(w))}}).filter(r=>r.m.length).sort((a,b)=>b.m.length-a.m.length||a.i-b.i).slice(0,5);
+if(!R.length)return"No stored lesson point contains: "+T.join(", ")+". Plain-text match against "+P.length+" lesson points.";
+return"Top "+R.length+" of "+P.length+" lesson points. Order: terms matched (descending), then stored order.\n"+R.map(r=>"• "+r.p[0]+" – "+r.p[1]+": "+r.p[2]+"  [terms: "+r.m.join(", ")+"]").join("\n")}
+async function send(){const v=$("#mi").value.trim();if(!v)return;$("#mi").value="";add("u",v);
+if(!connected){add("a",demo(v));return}
+try{const r=await fetch(S.server+"/api/chat",{method:"POST",headers:aiH(),body:JSON.stringify({model:S.model||"llama3.2:3b",stream:false,messages:[{role:"system",content:tutorSys()},{role:"user",content:v}]})});
+const j=await r.json();add("a",j.message&&j.message.content||"No reply.")}catch(e){setStatus(false);add("a","Server unreachable. Offline lookup result:\n"+demo(v))}}
+$("#send").onclick=send;$("#mi").addEventListener("keydown",e=>{if(e.key==="Enter")send()});
+
+function setStatus(ok,txt){connected=ok;if(ok)setTimeout(()=>{tfail=0;flush()},50);$("#st").textContent=txt||(ok?"Server connected":"Offline");$("#mode").textContent=ok?"(external server)":"(offline rules)"}
+function validURL(u){try{const x=new URL(u);return x.protocol==="https:"?x.origin:null}catch(e){return null}}
+async function connect(raw){
+const u=validURL(raw);const m=$("#cmsg");if(!S.net){m.textContent="Network requests are off. Enable the switch above, then connect.";return}
+if(!u){m.textContent="Enter a valid https:// address.";return}
+setStatus(false,"Connecting…");m.textContent="";
+try{const c=new AbortController();setTimeout(()=>c.abort(),6000);
+const r=await fetch(u+"/api/tags",{signal:c.signal,headers:aiH()});if(!r.ok)throw 0;const tj=await r.json();S.model=tj.models&&tj.models[0]?tj.models[0].name:"llama3.2:3b";
+S.server=u;save();setStatus(true);m.textContent="Connected."}
+catch(e){setStatus(false,"Server unreachable");m.textContent="No response from the address given. Check that the server is running and the address is correct. Some hosts block requests to other origins."}}
+$("#netsw").checked=!!S.net;$("#netsw").onchange=e=>{S.net=e.target.checked;save();if(!S.net){connected=false;setStatus(false)}toast(S.net?"Network requests on.":"Network requests off.")};
+$("#ltgo").onclick=()=>{const u=validURL($("#ltu").value.trim()),m=$("#ltm");if(!u){m.textContent="Enter a valid https:// address.";return}if(!S.net){m.textContent="Network requests are off. Enable them above, then save.";return}S.ltUrl=u;S.ltKey=$("#ltk").value.trim()||null;save();m.textContent="Saved. Pick a language to translate.";tfail=0;flush()};
+if(S.ltUrl)$("#ltu").value=S.ltUrl;
+$("#conn").onclick=()=>{connect($("#srv").value.trim())};
+const qp=new URLSearchParams(location.search),p=qp.get("server");if(p)history.replaceState(null,"",location.pathname+location.hash);
+if(p&&validURL(p)){S.net=true;save();$("#netsw").checked=true;$("#srv").value=p;connect(p)}else if(p){$("#srv").value=p;connect(p)}else if(S.server){$("#srv").value=S.server;if(S.net)connect(S.server)}
+
+function net(){$("#off").style.display=navigator.onLine?"none":"block"}
+addEventListener("online",net);addEventListener("offline",net);net();
+/* PWA 6: service worker (https only) */
+try{if("serviceWorker"in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js",{scope:"./"}).catch(()=>{})}catch(e){}
+/* PWA 4: Back closes the open dialog, chat panel or onboarding step instead of closing the app */
+(function(){const dl=$("#dlg"),pn=$("#panel"),isOv=()=>history.state&&history.state.ov,isOb=()=>history.state&&history.state.ob;
+const pushOv=()=>{try{if(!isOv())history.pushState({ov:1},"")}catch(e){}};
+const sm=dl.showModal.bind(dl);dl.showModal=function(){sm();pushOv()};
+dl.addEventListener("close",()=>{if(isOv())try{history.back()}catch(e){}});
+$("#fab").addEventListener("click",()=>{if(pn.classList.contains("open"))pushOv();else if(isOv())try{history.back()}catch(e){}});
+const so=showOb;showOb=function(st){so(st);if(st!=="w"&&ob$.style.display==="block"&&!isOb())try{history.pushState({ob:1},"")}catch(e){}};
+addEventListener("popstate",e=>{if(e.state&&(e.state.ov||e.state.ob))return;
+if(dl.open){dl.close();return}
+if(pn.classList.contains("open")){pn.classList.remove("open");return}
+if(ob$.style.display==="block"&&obs!=="w"){obs===1||obs===4&&tab==="in"?showOb("w"):showOb(obs-1)}})})();
+function logEv(ty,tx){S.log=S.log||[];S.log.unshift({t:Date.now(),y:ty,x:tx});if(S.log.length>80)S.log.length=80;save()}
+const fdate=t=>{try{return new Date(t).toLocaleString(S.lang==="en"||!S.lang?undefined:S.lang)}catch(e){return new Date(t).toLocaleString()}};
+const cn=i=>C[i][0].split(",")[0].split(" &")[0];
+/* ---------- Translation: browser translator, then AI server; DOM based ---------- */
+const BI={},SKIPT=new Set(["SCRIPT","STYLE","TEXTAREA","SELECT","OPTION","CODE","PRE"]),tq=new Set(),tried={},nat={},warned={},ATT=["placeholder","aria-label","title"];let tt=0,tbusy=false,tfail=0;
+const lookup=(k,lg)=>(S.tr&&S.tr[lg]&&S.tr[lg][k])||(BI[lg]&&BI[lg][k]);
+const okText=s=>s.length>1&&s.length<700&&/\p{L}{2}/u.test(s);
+function queue(k){if(tfail)return;tq.add(k);clearTimeout(tt);tt=setTimeout(flush,500)}
+function trNode(n){const lg=S.lang||"en";if(n.__o===undefined){const v=n.nodeValue;if(!okText(v.trim()))return;n.__o=v}
+const o=n.__o,k=o.trim();if(lg==="en"){if(n.nodeValue!==o)n.nodeValue=o;return}
+const t=lookup(k,lg);if(t){const nv=o.replace(k,t);if(n.nodeValue!==nv)n.nodeValue=nv}else{if(n.nodeValue!==o)n.nodeValue=o;queue(k)}}
+function trAttr(e){const lg=S.lang||"en";e.__a=e.__a||{};ATT.forEach(a=>{if(e.__a[a]===undefined){const v=e.getAttribute(a);if(!v||!okText(v))return;e.__a[a]=v}const o=e.__a[a],t=lg==="en"?o:lookup(o,lg);if(t)e.setAttribute(a,t);else if(lg!=="en")queue(o)})}
+function walkT(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentElement;return p&&!SKIPT.has(p.tagName)&&!p.closest("[data-notr]")?1:2}});let n;const L=[];while(n=w.nextNode())L.push(n);L.forEach(trNode);if(root.querySelectorAll)root.querySelectorAll("[placeholder],[aria-label],[title]").forEach(trAttr)}
+const applyAll=()=>walkT(document.body);
+new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(a=>{if(a.nodeType===3){if(a.parentElement&&!SKIPT.has(a.parentElement.tagName))trNode(a)}else if(a.nodeType===1&&!(a.closest&&a.closest("[data-notr]"))){walkT(a);if(a.matches&&a.matches("[placeholder],[aria-label],[title]"))trAttr(a)}})}).observe(document.body,{childList:true,subtree:true});
+async function natTr(lg){if(nat[lg]!==undefined)return nat[lg];if(!("Translator" in self))return nat[lg]=null;try{const a=await Translator.availability({sourceLanguage:"en",targetLanguage:lg});if(a==="unavailable")return nat[lg]=null;return nat[lg]=await Translator.create({sourceLanguage:"en",targetLanguage:lg})}catch(e){return null}}
+async function aiTranslate(arr){const r=await fetch(S.server+"/api/chat",{method:"POST",headers:aiH(),body:JSON.stringify({model:S.model||"llama3.2:3b",stream:false,format:"json",messages:[{role:"system",content:`Translate every string in the JSON array "strings" into ${langName()}. Keep numbers, emoji, code, formulas, symbols and product names unchanged. Return JSON {"t":[...]} with exactly the same number of items in the same order.`},{role:"user",content:JSON.stringify({strings:arr})}]})});const j=await r.json();return JSON.parse(j.message.content).t}
+const LTC={fil:"tl",zh:"zh",yue:"zh",wuu:"zh",nan:"zh",hak:"zh",pcm:"en",arz:"ar",apc:"ar",apd:"ar",pnb:"pa",bho:"hi"};
+async function ltTranslate(arr){const lg=S.lang||"en",r=await fetch(S.ltUrl+"/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({q:arr,source:"en",target:LTC[lg]||lg,format:"text",api_key:S.ltKey||undefined})});if(!r.ok)throw new Error("translate");const j=await r.json();return j.translatedText}
+async function flush(){const lg=S.lang||"en";if(tbusy||tfail||lg==="en")return;
+const need=[...tq].filter(k=>!lookup(k,lg)&&!(tried[lg+k]>1)).slice(0,25);if(!need.length){tq.clear();return}
+tbusy=true;$("#lang").style.opacity=.5;let out=null;
+try{const nt=await natTr(lg);if(nt){out=[];for(const k of need)out.push(await nt.translate(k))}else if(S.net&&S.ltUrl){out=await ltTranslate(need)}else if(connected){out=await aiTranslate(need)}
+else{tfail=1;if(!warned[lg]){warned[lg]=1;toast("To translate everything into "+langName()+" you need Chrome’s built-in translator (if it supports this language), a translation server or your AI server (AI tab). Until then the interface stays in English.")}}}
+catch(e){need.forEach(k=>tried[lg+k]=(tried[lg+k]||0)+1);tfail=1}
+if(Array.isArray(out)&&out.length===need.length){S.tr=S.tr||{};const m=S.tr[lg]=S.tr[lg]||{};need.forEach((k,i)=>{if(typeof out[i]==="string"&&out[i].trim())m[k]=out[i]});save()}else if(out)need.forEach(k=>tried[lg+k]=(tried[lg+k]||0)+1);
+tbusy=false;$("#lang").style.opacity=1;applyAll();tq.forEach(k=>{if(lookup(k,lg))tq.delete(k)});if(tq.size&&!tfail)setTimeout(flush,50)}
+function renderLang(ch){const sel=$("#lang");
+if(!sel.options.length){sel.innerHTML=LG.map(l=>`<option value="${l[0]}">${l[1]}</option>`).join("");MAP.forEach((m,i)=>{const e=document.querySelector(m);EN[i]=e?e.textContent:""});Object.keys(TR).forEach(l=>{BI[l]={};EN.forEach((e,i)=>{if(e)BI[l][e]=TR[l][i]})});sel.onchange=()=>{S.lang=sel.value;save();renderLang(true)}}
+const c=S.lang||"en";sel.value=c;document.documentElement.lang=c;document.documentElement.dir=RTL.has(c)?"rtl":"ltr";if(ch){tfail=0;delete warned[c]}applyAll()}
+
+/* ---------- Personal tab ---------- */
+const PFm=()=>(S.profs&&S.profs[S.me])||{};
+function stat(){const sc=S.score||[];return{lessons:S.done||0,skills:Object.keys(S.sp||{}).length,chosen:Object.keys(S.sel||{}).length,mins:Math.round((S.sec||0)/60),avg:sc.length?Math.round(sc.reduce((a,b)=>a+b,0)/sc.length):null}}
+function suggestions(){const out=[],o=S.ob||{},sp=S.sp||{},seen=new Set(Object.keys(sp).concat(Object.keys(S.vseen||{}),S.cs?[S.cs]:[]));
+if(S.cs&&!sp[S.cs])out.push({h:"Finish "+S.cs,w:"You opened this lesson but haven’t completed it yet",sk:S.cs});
+const ch=Object.keys(S.sel||{}).filter(k=>!sp[k.split("|")[0]]).slice(0,2);ch.forEach(k=>{const q=k.split("|");out.push({h:q[1],w:"You chose this topic in "+q[0],sk:q[0]})});
+Object.keys(S.weak||{}).slice(0,1).forEach(sk=>{const w=S.weak[sk];out.push({h:"Revise "+sk,w:"You missed a checkpoint: “"+w[w.length-1]+"”",sk})});
+(o.cats||[]).forEach(c=>{const p=SK.find(s=>s.ci===c&&!seen.has(s.n)&&LES[s.n]&&!out.some(x=>x.sk===s.n))||SK.find(s=>s.ci===c&&!seen.has(s.n)&&!out.some(x=>x.sk===s.n));if(p)out.push({h:p.n,w:"New in "+C[c][0]+(o.goal?", toward your goal: "+o.goal:""),sk:p.n})});
+return out.slice(0,6)}
+function coach(q){const s=stat(),l=q.toLowerCase(),sg=suggestions(),w=S.weak||{},k=Object.keys(w);
+if(/progress|how am i|doing|stats/.test(l))return`You have completed ${s.lessons} lesson${s.lessons===1?"":"s"} (${s.skills} skill${s.skills===1?"":"s"}), chosen ${s.chosen} topic${s.chosen===1?"":"s"}, and spent about ${s.mins} minute${s.mins===1?"":"s"} in lessons${s.avg!=null?`, with an average checkpoint score of ${s.avg}%`:""}.`;
+if(/next|suggest|should|recommend/.test(l))return sg.length?"Up next: "+sg.slice(0,3).map(x=>x.h+" ("+x.w+")").join("; ")+".":"Pick a skill from My path to get suggestions.";
+if(/weak|struggl|revise|wrong|mistake/.test(l))return k.length?"Revise: "+k.map(a=>a+" (for example “"+w[a][w[a].length-1]+"”)").join("; "):"No missed checkpoints recorded.";
+if(/history|did i|recent|last/.test(l))return(S.log||[]).slice(0,5).map(e=>"• "+e.x).join("\n")||"No history yet.";
+return"Unrecognised query. Keywords: progress, next, revise, history."}
+function renderMe(){const s=stat(),P=PFm(),sg=suggestions(),el=$("#v-me"),o=S.ob||{},sp=S.sp||{};
+const byC=C.map((c,i)=>({i,n:SK.filter(x=>x.ci===i&&sp[x.n]).length,t:SK.filter(x=>x.ci===i).length})).filter(x=>x.n||(o.cats||[]).includes(x.i));
+const nm=S.name||"Guest learner",un=S.username||P.username;
+el.innerHTML=`<h1>Me</h1><div class="row" style="margin-bottom:12px"><div style="width:64px;height:64px;border-radius:50%;background:var(--sage);display:grid;place-items:center;font-weight:800;overflow:hidden;color:#252B29">${P.avatar?`<img src="${P.avatar}" alt="" style="width:100%;height:100%;object-fit:cover">`:esc(String(nm)[0].toUpperCase())}</div><div><b>${esc(nm)}</b><div class="small">${un?"@"+esc(un)+" · ":""}${esc(o.lvl||"")}</div></div>${S.me?`<button class="pill" id="mpf">Edit profile</button>`:`<button class="pill" id="mlg">Sign in to save progress</button>`}</div>
+<div class="grid">${[["Lessons completed",s.lessons],["Skills completed",s.skills],["Topics chosen",s.chosen],["Minutes in lessons",s.mins],["Avg checkpoint score",s.avg==null?"–":s.avg+"%"]].map(x=>`<div class="card"><div class="small">${x[0]}</div><div style="font-size:26px;font-weight:800">${x[1]}</div></div>`).join("")}</div>
+${how(`<table><tr><th>Value</th><th>Rule</th><th>Inputs</th></tr><tr><td>Lessons completed</td><td>Count of Finish lesson presses</td><td>${s.lessons}</td></tr><tr><td>Skills completed</td><td>Number of skills with a recorded finish</td><td>${s.skills}</td></tr><tr><td>Topics chosen</td><td>Number of ticked topic boxes</td><td>${s.chosen}</td></tr><tr><td>Minutes in lessons</td><td>Seconds of playing video ÷ 60, rounded</td><td>${Math.round(S.sec||0)} s → ${s.mins}</td></tr><tr><td>Avg checkpoint score</td><td>Mean of answers scored 100 or 0</td><td>${s.avg==null?"no answers":s.avg+"%"}</td></tr></table>`)}${byC.length?`<h2>By genre</h2>${byC.map(x=>`<p class="small" style="margin:8px 0 2px">${esc(cn(x.i))}: ${x.n} of ${x.t} skills completed</p><div class="bar"><i style="width:${x.n/x.t*100}%"></i></div>`).join("")}`:""}
+<h2>Up next (fixed rules)</h2>${how(`<p class="small">Rules are applied in this order, maximum 6 results. 1: the lesson you last opened, if not finished. 2: up to 2 topics you ticked in unfinished skills. 3: up to 1 skill with a missed checkpoint. 4: for each category chosen at set-up, the first skill not yet seen, preferring skills with full lessons. The reason shown on each card is the rule that produced it.</p>`)}<div class="grid">${sg.length?sg.map(x=>`<div class="card"><h3>${esc(x.h)}</h3><p class="small">${esc(x.w)}</p><button class="btn alt" data-l="${esc(x.sk)}">Start lesson</button></div>`).join(""):'<p class="small">Open a skill from My path to get suggestions.</p>'}</div>
+${Object.keys(S.notes||{}).length?`<h2>Revision notes</h2><div class="grid">${Object.keys(S.notes).map(k=>`<div class="card"><h3>${esc(k)}</h3><p class="small">${esc(fdate(S.notes[k].t))}</p><button class="btn alt" data-nt="${esc(k)}">Open notes</button></div>`).join("")}</div>`:""}<h2>Query your progress</h2><div class="card"><div id="mo" style="max-height:220px;overflow-y:auto"></div><div class="row"><input type="text" id="mq" placeholder="progress | next | revise | history" style="flex:1;min-width:180px" aria-label="Ask your coach"><button class="btn" id="mqs" style="width:auto">Ask</button></div><p class="small">${connected?"External server enabled: queries are sent to it together with your history.":"Answers are computed from data on this device by fixed rules."}</p></div>
+<h2>History</h2>${(S.log||[]).length?`<div class="card">${S.log.slice(0,30).map(e=>`<div class="topic"><span>${esc(e.x)}</span><span class="small" data-notr>${esc(fdate(e.t))}</span></div>`).join("")}</div><p><button class="pill" id="mclr">Clear history</button></p>`:'<p class="small">Nothing yet. Open a lesson to start your history.</p>'}`}
+async function askCoach(){const q=$("#mq").value.trim();if(!q)return;$("#mq").value="";const o=$("#mo"),add=(c,t)=>{const d=document.createElement("div");d.className="m "+c;d.textContent=t;o.append(d);o.scrollTop=1e9};add("u",q);
+if(!connected){add("a",coach(q));return}
+try{const data={stats:stat(),recent:(S.log||[]).slice(0,12).map(e=>e.x),suggestions:suggestions().map(x=>x.h+": "+x.w),goal:(S.ob||{}).goal||"",missed:S.weak||{}};
+const r=await fetch(S.server+"/api/chat",{method:"POST",headers:aiH(),body:JSON.stringify({model:S.model||"llama3.2:3b",stream:false,messages:[{role:"system",content:"You are Sprout’s personal learning coach. Use only this data about the learner and never invent facts about them: "+JSON.stringify(data)+". Be honest, concise and encouraging. Reply in "+langName()+"."},{role:"user",content:q}]})});
+add("a",(await r.json()).message.content)}catch(e){setStatus(false);add("a","Server unreachable. Result from local rules:\n"+coach(q))}}
+$("#v-me").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.id==="mqs")askCoach();else if(b.id==="mclr"){S.log=[];save();renderMe()}else if(b.id==="mpf")profile();else if(b.id==="mlg")initOb();else if(b.dataset.nt)showNotes(b.dataset.nt)});
+$("#v-me").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="mq")askCoach()});
+
+addEventListener("keydown",e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;if(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||ob$.style.display==="block"||$("#dlg").open)return;
+const g={1:"path",2:"library",3:"lesson",4:"progress",5:"me",6:"ai"}[e.key];if(g){location.hash=g;return}
+if(e.key==="/"){e.preventDefault();location.hash="library";setTimeout(()=>$("#q").focus(),0);return}
+if(location.hash==="#lesson"){const b={n:"#next",b:"#prev",k:"#vpp"}[e.key];if(b){const x=$(b);if(x&&!x.disabled)x.click()}}});
+renderLang();setAcct();renderCats();initOb();route();
+</script>
+</body>
+</html>
